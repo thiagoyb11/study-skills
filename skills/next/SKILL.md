@@ -10,7 +10,7 @@ Antes de empezar, leé estos archivos de `../../references/` (relativo al direct
 - `quiz-protocol.md`
 - `tutor.md`
 
-Después leé `.study/config.md`, `.study/plan.md` y `.study/reviews.md`. Si no existe `.study/`, decile al alumno que corra `/study:init` primero y terminá.
+Después leé `study/config.md`, `study/plan.md` y `study/reviews.md`. Si `config.md` dice `obsidian: sí`, leé también `../../references/obsidian.md` y aplicá ese formato en todo lo que escribas. Si no existe `study/`, decile al alumno que corra `/study:init` primero y terminá.
 
 Durante **todo** el ciclo valen las reglas de `tutor.md`: el alumno puede preguntar teoría en cualquier momento.
 
@@ -44,9 +44,13 @@ Marcá el subtema como `[~]` en `plan.md` y avanzá por estos pasos.
 
 ### B. Lectura (teoría + ejemplos, escrita por el agente)
 - Leé `../../references/lectura.md`.
-- Si no existe `.study/lecturas/<id>.md`, **escribilo** a partir de la bibliografía del subtema, siguiendo esa guía. Anotá la ruta en el subtema de `plan.md` (`Lectura: .study/lecturas/<id>.md`).
+- Si no existe `study/lecturas/<id> - <título>.md`, **escribilo** a partir de la bibliografía del subtema, siguiendo esa guía. Anotá la ruta en el subtema de `plan.md` (`Lectura: study/lecturas/<id> - <título>.md`).
 - Antes de la primera sección, dale como **objetivos** las preguntas del pretest, reformuladas: "Mientras leés, buscá: …".
-- Presentá la lectura **por secciones**, como indica `lectura.md`. El alumno avanza con "seguir" y puede preguntar en cualquier momento.
+- Con Obsidian, preguntá con AskUserQuestion cómo quiere leer:
+  - **Abrir en Obsidian** (recomendado): abrí la lectura con el link `obsidian://` y esperá a que escriba "listo". Mientras lee, puede preguntarte cosas en la terminal.
+  - **Por secciones en la terminal.**
+  - **El material original.**
+- Sin Obsidian, presentá la lectura **por secciones**, como indica `lectura.md`. El alumno avanza con "seguir" y puede preguntar en cualquier momento.
 - Si prefiere estudiar del original, indicá el archivo y las páginas, y esperá a que escriba "listo".
 
 ### C. Recuerdo libre (~2 min)
@@ -75,6 +79,7 @@ El puntaje se calcula **solo con las preguntas del subtema actual**, contando lo
 
 ### F. Cierre
 - Hacé el registro que pide `quiz-protocol.md`.
+- Con Obsidian, actualizá el frontmatter de la lectura (estado, puntaje, fecha) y reescribí `study/Inicio.md`.
 - Mostrá el resumen y el próximo paso. Preguntá si sigue con `/study:next` o si corta acá.
 - Si ya lleva unos 4 subtemas seguidos, sugerí un descanso.
 

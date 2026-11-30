@@ -1,10 +1,11 @@
 # Cómo escribir la lectura de un subtema
 
-El agente **escribe el texto de estudio** de cada subtema: teoría más ejemplos. Lo saca de la bibliografía de la carpeta de trabajo, es decir, de las fuentes del subtema en `.study/plan.md` y de las de `.study/config.md`. El alumno estudia de este texto y el quiz se basa en él.
+El agente **escribe el texto de estudio** de cada subtema: teoría más ejemplos. Lo saca de la bibliografía de la carpeta de trabajo, es decir, de las fuentes del subtema en `study/plan.md` y de las de `study/config.md`. El alumno estudia de este texto y el quiz se basa en él.
 
 ## Cuándo se escribe y dónde se guarda
 - Se escribe **la primera vez** que el subtema llega a la lectura en `/study:next`, no en `init`. Así `init` es rápido y el texto usa la bibliografía actualizada.
-- Se guarda en `.study/lecturas/<id>.md`. Por ejemplo, el subtema 1.2 va en `.study/lecturas/1.2.md`.
+- Se guarda en `study/lecturas/<id> - <título del subtema>.md`. Por ejemplo, el subtema 1.2 va en `study/lecturas/1.2 - Ramas y merge.md`.
+- Si `config.md` dice `obsidian: sí`, seguí además `obsidian.md`: frontmatter, wikilinks, citas con link a la página del PDF y recuadros (callouts) en lugar de emojis.
 - Si el archivo ya existe, se reutiliza; no se reescribe. Si el alumno lo pide ("rehacé la lectura"), se regenera.
 
 ## Fidelidad a la bibliografía

@@ -1,6 +1,6 @@
 {
   "name": "study",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Estudio guiado por bloques cortos: pretest, lectura con tutor, recuerdo libre, quizzes interactivos con confianza, umbral para avanzar, examen final y repaso espaciado.",
   "author": {
     "name": "thiagoyb11",
@@ -15,6 +15,7 @@
     "quiz",
     "exam",
     "flashcards",
-    "education"
+    "education",
+    "obsidian"
   ]
 }

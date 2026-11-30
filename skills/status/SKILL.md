@@ -5,9 +5,9 @@ description: Muestra cómo va el estudio. Incluye el avance del plan por tema, l
 
 # Estado del estudio
 
-Leé `../../references/state-files.md` (relativo al directorio base de esta skill) y después todos los archivos de `.study/`. Si no existe `.study/`, sugerí `/study:init`.
+Leé `../../references/state-files.md` (relativo al directorio base de esta skill) y después todos los archivos de `study/`. Si no existe `study/`, sugerí `/study:init`.
 
-No hagas preguntas ni cuestionarios: es una vista de solo lectura. Mostrá:
+No hagas preguntas ni cuestionarios: es una vista de solo lectura. La única excepción: si `config.md` dice `obsidian: sí`, reescribí `study/Inicio.md` con los datos actualizados, siguiendo `../../references/obsidian.md`. Mostrá:
 
 1. **Examen:** fecha, días que faltan y formato.
 2. **Avance del plan:** un árbol compacto de temas con barras de progreso, más una línea por subtema con su estado (`[x]`, `[!]`, `[~]` o `[ ]`) y su puntaje. Marcá los `[!]`.

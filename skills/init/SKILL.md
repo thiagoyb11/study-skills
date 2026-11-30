@@ -1,16 +1,38 @@
 ---
 name: init
-description: Prepara una materia para estudiar. Recorre el material (PDFs, presentaciones, apuntes, exámenes viejos), pregunta la fecha y el formato del examen, y divide todo en temas y subtemas de 10 a 15 minutos de lectura. Genera la carpeta .study/ que usa el resto del plugin. Usar con /study:init al empezar una materia o cuando se agrega material.
+description: Prepara una materia para estudiar. Recorre el material (PDFs, presentaciones, apuntes, exámenes viejos), pregunta la fecha y el formato del examen, y divide todo en temas y subtemas de 10 a 15 minutos de lectura. Si se elige, integra todo con Obsidian; la primera vez pregunta la bóveda y la guarda en una configuración global. Genera la carpeta study/ que usa el resto del plugin. Usar con /study:init al empezar una materia o cuando se agrega material.
 ---
 
 # Preparar la materia
 
 Antes de empezar, leé `../../references/state-files.md` (relativo al directorio base de esta skill). Ahí están los formatos exactos de los archivos que vas a crear.
 
-Si `.study/` ya existe, **no lo pises**. Detectá qué material es nuevo, agregá sus temas y subtemas al plan sin tocar los estados ni los resultados que ya hay, y preguntá si cambió algo del examen.
+## 0. Configuración global y Obsidian
+Leé `~/.config/study-skills/config.md`. El formato está en `../../references/obsidian.md`.
+
+- **Si no existe** (es la primera vez que se usa el plugin):
+  1. Buscá las bóvedas de Obsidian como indica `obsidian.md`.
+  2. Preguntá con AskUserQuestion: "¿Querés usar Obsidian para leer las lecturas y ver tu avance?". Las opciones son:
+     - **Sí**, con cada bóveda encontrada como opción (hasta 3). Si es una sola, la opción es "Sí, en <ruta>".
+     - **Sí, en otra bóveda**: el alumno escribe la ruta en "Other".
+     - **No**.
+     - **Preguntame en cada materia**.
+  3. Creá el archivo con la respuesta. Avisá que se cambia con `/study:config`.
+- **Si `obsidian: preguntar`**, preguntá solo si quiere usar Obsidian para esta materia.
+
+Si para esta materia se usa Obsidian, chequeá que la carpeta actual esté **dentro de la bóveda**:
+- **Está adentro:** anotá la ruta relativa a la bóveda.
+- **No está adentro:** preguntá con AskUserQuestion:
+  - **Mover la materia a la bóveda.** Proponé el destino `<vault>/<nombre de la carpeta>` y confirmalo con el alumno antes de mover. Movela con `mv`. Después decile que cierre Claude Code y lo abra en la nueva ruta para seguir con `/study:init`, y **terminá acá**.
+  - **No usar Obsidian para esta materia.** Seguí con Markdown común.
+
+Si Obsidian queda activo, leé `../../references/obsidian.md` y aplicá su formato en todos los archivos que escribas.
+
+## Material ya inicializado
+Si `study/` ya existe, **no lo pises**. Detectá qué material es nuevo, agregá sus temas y subtemas al plan sin tocar los estados ni los resultados que ya hay, y preguntá si cambió algo del examen.
 
 ## 1. Relevar el material
-- Listá los archivos de estudio de forma recursiva: `.pdf`, `.pptx`, `.key`, `.docx`, `.md`, `.tex`, `.txt`, `.ipynb` y código. Ignorá `.git`, `node_modules`, `.study` y los builds.
+- Listá los archivos de estudio de forma recursiva: `.pdf`, `.pptx`, `.key`, `.docx`, `.md`, `.tex`, `.txt`, `.ipynb` y código. Ignorá `.git`, `node_modules`, `study/` y los builds.
 - Clasificá cada archivo:
   - **Resumen propio:** apunte del alumno.
   - **Teoría:** apunte o slides de la cátedra.
@@ -46,13 +68,18 @@ Hacé una sola tanda de preguntas con AskUserQuestion, de hasta 4, y saltá las 
 Si el material es muy grande (más de unas 150 páginas), podés leer cada archivo por partes. No hace falta leer todo palabra por palabra, pero sí lo suficiente para que los puntos clave sean fieles.
 
 ## 4. Escribir los archivos
-- `.study/config.md`
-- `.study/plan.md`, con todos los subtemas en `[ ]`.
-- `.study/reviews.md` y `.study/log.md`, vacíos y con sus encabezados.
-- La carpeta `.study/lecturas/` queda vacía: el texto de cada subtema lo escribe `/study:next` cuando llega a ese subtema.
+- `study/config.md`
+- `study/plan.md`, con todos los subtemas en `[ ]`.
+- `study/reviews.md` y `study/log.md`, vacíos y con sus encabezados.
+- La carpeta `study/lecturas/` queda vacía: el texto de cada subtema lo escribe `/study:next` cuando llega a ese subtema.
+- **Con Obsidian:**
+  - En `config.md`, agregá `obsidian: sí` y `ruta en la bóveda: <ruta relativa>`.
+  - Creá `study/Inicio.md` según `obsidian.md`.
+  - En el plan, escribí las fuentes como links con la página.
 
 ## 5. Mostrar el plan
 - El árbol de temas y subtemas con los minutos estimados, y el total de horas.
 - **Días hasta el examen** y un ritmo sugerido: subtemas por día, dejando los últimos 1 o 2 días para el examen final y los repasos. Si no alcanza el tiempo, decilo y sugerí qué priorizar según el peso de cada tema.
 - Explicale el ciclo en 3 líneas: cada `/study:next` hace primero los repasos del día y después el siguiente paso (subtema → quiz; tema completo → quiz intermedio; todo completo → examen final).
+- Con Obsidian, abrí `study/Inicio.md` en Obsidian (ver `obsidian.md`) y avisale que ahí va a ver el plan y su avance.
 - Invitalo a arrancar con `/study:next`.

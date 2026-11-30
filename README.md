@@ -51,6 +51,32 @@ cada /study:next:
 | `/study:exam` | Examen final en formato real, sin feedback hasta el final. También sirve como diagnóstico |
 | `/study:review [tema]` | Repaso dirigido de los conceptos fallados |
 | `/study:status` | Avance, ritmo hasta el examen, repasos pendientes y calibración |
+| `/study:config` | Configuración global: activar o desactivar Obsidian y cambiar la ruta de la bóveda |
+
+## Integración con Obsidian (opcional)
+
+Si usás [Obsidian](https://obsidian.md), `/study:init` te pregunta la primera vez si querés integrarlo:
+- Detecta tus bóvedas solo.
+- Guarda tu respuesta en `~/.config/study-skills/config.md`, así no te lo vuelve a preguntar en cada materia.
+- Se cambia con `/study:config`.
+
+Con la integración activa:
+- **Las lecturas se abren en Obsidian:** ves bien las tablas, el código, las fórmulas LaTeX y los diagramas Mermaid. Los ejemplos y los errores comunes van en recuadros (callouts).
+- **Las citas son links a la página exacta del PDF**, por ejemplo `[[…/11-GIT.pdf#page=14]]`, así verificás contra la bibliografía con un clic.
+- **`study/Inicio.md` es el panel de la materia:** muestra el avance, los repasos vencidos y el siguiente subtema, con una tabla dinámica opcional si tenés el plugin Dataview.
+- Cada lectura tiene frontmatter (estado, puntaje, fecha) y los conceptos de la cola de repaso linkean a la sección donde se explican.
+
+**Organización recomendada:** una bóveda general para la facultad, con una carpeta por materia que incluya su bibliografía. Así configurás Obsidian una sola vez, podés enlazar entre materias y las citas a los PDFs funcionan. Abrí Claude Code en la carpeta de la materia.
+
+```
+Facultad/                      ← bóveda
+├── Desarrollo de Software/    ← acá corrés /study:init
+│   ├── Teoria/*.pdf
+│   └── study/                 ← plan, lecturas, repasos, Inicio.md
+└── Probabilidad/
+```
+
+Si no usás Obsidian, todo funciona igual con Markdown común.
 
 ## Las técnicas detrás
 
@@ -68,15 +94,16 @@ cada /study:next:
 
 ## Archivos que genera
 
-Todo queda en `.study/`, dentro de la carpeta de la materia. Son archivos Markdown que podés leer y editar:
+Todo queda en `study/`, dentro de la carpeta de la materia. Son archivos Markdown que podés leer y editar con cualquier editor o con Obsidian:
 
 | Archivo | Contenido |
 |---|---|
 | `config.md` | Examen (fecha, formato, escala, umbral), temas con su peso, fuentes, lo que no entra |
 | `plan.md` | Temas → subtemas con fuente exacta, tiempo estimado, puntos clave, estado y resultados |
-| `lecturas/<id>.md` | Texto de estudio de cada subtema (teoría + ejemplos), escrito desde la bibliografía con citas a la fuente |
+| `lecturas/<id> - <título>.md` | Texto de estudio de cada subtema (teoría + ejemplos), escrito desde la bibliografía con citas a la fuente |
 | `reviews.md` | Cola de repaso espaciado por concepto: prioridad, racha y próxima fecha |
 | `log.md` | Historial de sesiones con puntajes y calibración |
+| `Inicio.md` | Panel de la materia (solo con Obsidian) |
 
 Los formatos están en [`references/state-files.md`](references/state-files.md).
 
@@ -85,7 +112,7 @@ Los formatos están en [`references/state-files.md`](references/state-files.md).
 ```
 .claude-plugin/        plugin.json y marketplace.json
 skills/<comando>/      una skill por comando
-references/            protocolo compartido: lecturas, cuestionarios, tutor, archivos de estado
+references/            protocolo compartido: lecturas, cuestionarios, tutor, archivos de estado, Obsidian
 ```
 
 ## Contribuir

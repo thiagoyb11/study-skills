@@ -5,9 +5,9 @@ description: Examen final largo con todos los temas, en el formato real del exam
 
 # Examen final
 
-Antes de empezar, leé `../../references/state-files.md` y `../../references/quiz-protocol.md` (relativo al directorio base de esta skill). Después leé `.study/config.md`, `.study/plan.md` y `.study/reviews.md`.
+Antes de empezar, leé `../../references/state-files.md` y `../../references/quiz-protocol.md` (relativo al directorio base de esta skill). Después leé `study/config.md`, `study/plan.md` y `study/reviews.md`.
 
-Si no existe `.study/`, sugerí `/study:init` y terminá.
+Si no existe `study/`, sugerí `/study:init` y terminá.
 
 Si quedan subtemas sin estudiar, avisalo y preguntá si quiere hacerlo igual **como diagnóstico**. En ese caso, el resultado no se guarda como examen final en `plan.md`, solo en el log.
 
@@ -32,8 +32,9 @@ Si quedan subtemas sin estudiar, avisalo y preguntá si quiere hacerlo igual **c
 5. **Calibración:** de las respuestas con confianza 4, qué porcentaje acertó, y lo mismo con la 3. Si la confianza 4 está por debajo del 90%, decile que está sobreestimando lo que sabe.
 
 ## Registro
-- Cargá cada error y cada acierto frágil en `.study/reviews.md`, con su concepto y subtema, según `state-files.md`.
-- Agregá una fila en `.study/log.md`.
+- Cargá cada error y cada acierto frágil en `study/reviews.md`, con su concepto y subtema, según `state-files.md`.
+- Agregá una fila en `study/log.md`.
+- Si `config.md` dice `obsidian: sí`, reescribí `study/Inicio.md` y usá links a las secciones de las lecturas (ver `../../references/obsidian.md`).
 - Si no fue diagnóstico, completá la sección "Examen final" de `plan.md`.
 
 ## Ofrecer el repaso

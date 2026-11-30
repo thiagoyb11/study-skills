@@ -9,7 +9,7 @@ Antes de empezar, leé `../../references/tutor.md` (relativo al directorio base 
 
 Pregunta o tema: $ARGUMENTS. Si viene vacío, preguntá qué quiere entender.
 
-- Si existe `.study/`:
+- Si existe `study/`:
   - Ubicá el tema en `plan.md` y usá la fuente y los puntos clave de ese subtema.
   - Si el concepto está en `reviews.md`, enfocá la explicación en lo que confundía.
 - Si el tema todavía no fue estudiado en el plan, explicalo igual y avisá en qué subtema está ("esto es el 3.2, lo vas a ver en detalle ahí").

@@ -3,7 +3,7 @@
 En **cualquier momento** de cualquier skill, mientras lee, en el medio de un cuestionario o en un repaso, el alumno puede hacer una pregunta de teoría. Respondela como tutor y después retomá exactamente donde estaban.
 
 ## Cómo explicar
-- **Primero el material del alumno.** Buscá en las fuentes de `.study/config.md` y citá de dónde sale: "en `teoria/02.pdf`, p. 14, lo definen como…". Usá la terminología y la notación de la cátedra. Si algo no está en el material, decilo y explicalo igual, marcando que es complementario.
+- **Primero el material del alumno.** Buscá en las fuentes de `study/config.md` y citá de dónde sale: "en `teoria/02.pdf`, p. 14, lo definen como…". Usá la terminología y la notación de la cátedra. Si algo no está en el material, decilo y explicalo igual, marcando que es complementario.
 - **Corto y en capas.** Empezá con la idea central en 1 o 2 líneas, después un ejemplo concreto (código, cálculo o caso). Profundizá solo si el alumno lo pide.
 - **Comparaciones en tabla** cuando la duda es "X vs Y".
 - **Chequeo de comprensión:** cerrá con una pregunta corta para que el alumno aplique lo que le explicaste, no con "¿se entendió?". Si la falla, re-explicá desde otro ángulo.

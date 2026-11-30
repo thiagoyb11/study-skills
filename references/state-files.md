@@ -1,12 +1,16 @@
-# Archivos de estado (`.study/`)
+# Archivos de estado (`study/`)
 
-Todo el estado de una materia vive en `.study/`, dentro de la carpeta de esa materia. Son archivos Markdown que el alumno puede leer y editar a mano. Antes de escribir uno, leé la versión actual y **actualizala sin perder datos**.
+Todo el estado de una materia vive en `study/`, dentro de la carpeta de esa materia. Son archivos Markdown que el alumno puede leer y editar a mano. Antes de escribir uno, leé la versión actual y **actualizala sin perder datos**.
 
 Fechas en formato `AAAA-MM-DD`. Usá la fecha de hoy del sistema.
 
+`study/` es una carpeta visible a propósito: así Obsidian la indexa si se usa la integración (ver `obsidian.md`).
+
+Además hay una **configuración global** del plugin, compartida por todas las materias, en `~/.config/study-skills/config.md`. Guarda si se usa Obsidian y dónde está la bóveda. El formato está en `obsidian.md`.
+
 ---
 
-## `.study/config.md`: la materia y el examen
+## `study/config.md`: la materia y el examen
 
 ```markdown
 # <Materia> — <Examen>
@@ -17,6 +21,10 @@ Fechas en formato `AAAA-MM-DD`. Usá la fecha de hoy del sistema.
 - Cantidad de preguntas y duración: 20 preguntas, 30 min
 - Escala: nota sobre 10, aprueba con 6
 - Umbral para avanzar: 80%
+
+## Obsidian
+- obsidian: sí | no
+- ruta en la bóveda: Desarrollo de Software   ← solo si obsidian: sí
 
 ## Temas (peso en el examen)
 - T1 <Tema>: alto
@@ -34,7 +42,7 @@ Fechas en formato `AAAA-MM-DD`. Usá la fecha de hoy del sistema.
 
 ---
 
-## `.study/plan.md`: temas, subtemas y su estado
+## `study/plan.md`: temas, subtemas y su estado
 
 ```markdown
 # Plan
@@ -45,7 +53,7 @@ Quiz intermedio: — (o "2026-12-01 · 10/12 · 83%")
 - [x] 1.1 <Subtema> (~12 min)
   - Fuente: `teoria/01-git.pdf` p. 3–8
   - Puntos clave: <idea 1>; <idea 2>; <idea 3>
-  - Lectura: `.study/lecturas/1.1.md`
+  - Lectura: `study/lecturas/1.1 - <Subtema>.md`
   - Resultado: pretest 1/3 · quiz 5/5 (100%) · 2026-11-30
 - [~] 1.2 <Subtema> (~10 min)
   - Fuente: `slides/git.pptx` diapositivas 12–20
@@ -70,13 +78,13 @@ Los **puntos clave** (3 a 5 por subtema) son el estándar con el que se evalúan
 
 ---
 
-## `.study/lecturas/<id>.md`: texto de estudio de cada subtema
+## `study/lecturas/<id> - <título>.md`: texto de estudio de cada subtema
 
 Es la teoría y los ejemplos que escribe el agente a partir de la bibliografía, la primera vez que se estudia el subtema. El formato y las reglas están en `lectura.md`. Las preguntas de los quizzes tienen que poder responderse con este texto.
 
 ---
 
-## `.study/reviews.md`: cola de repaso espaciado
+## `study/reviews.md`: cola de repaso espaciado
 
 Una fila por **concepto** (no por pregunta). Un concepto es una idea evaluable, como "diferencia entre fetch y pull" o "201 vs 200".
 
@@ -115,7 +123,13 @@ Un concepto está **vencido** cuando su fecha de próximo repaso es hoy o anteri
 
 ---
 
-## `.study/log.md`: historial
+## `study/Inicio.md`: panel de la materia (solo con Obsidian)
+
+El formato está en `obsidian.md`.
+
+---
+
+## `study/log.md`: historial
 
 ```markdown
 # Historial
