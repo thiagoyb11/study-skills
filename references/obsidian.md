@@ -86,6 +86,7 @@ Es el panel de la materia en Obsidian. Lo crea `init` y lo reescriben `next`, `e
 
 ## Avance
 `██████░░░░░░░░░░░░░░` **32%** · 2 h 05 min de 6 h 30 min · quedan ~4 h 25 min
+Factor de ritmo: 1,82 (4 mediciones)
 
 - T1 Git ██████████ 4/4 · 58 min · quiz intermedio 83%
 - T2 Maven ███░░░░░░░ 1/3 · 20 de 65 min

@@ -47,7 +47,8 @@ Además hay una **configuración global** del plugin, compartida por todas las m
 ```markdown
 # Plan
 
-Tiempo total estimado: 6 h 30 min (lectura 4 h 10 min + actividades 2 h 20 min)
+Tiempo total estimado: 6 h 30 min (lectura 4 h 10 min × factor + quizzes intermedios y examen)
+Factor de ritmo: 1,82 (inicial 1,67 · 4 mediciones)
 Progreso: ██████░░░░░░░░░░░░░░ 32% · 2 h 05 min de 6 h 30 min · quedan ~4 h 25 min
 
 ## T1. <Tema> — [en curso]
@@ -57,7 +58,8 @@ Quiz intermedio: — (o "2026-12-01 · 10/12 · 83%")
   - Fuente: `teoria/01-git.pdf` p. 3–8
   - Puntos clave: <idea 1>; <idea 2>; <idea 3>
   - Lectura: `study/lecturas/1.1 - <Subtema>.md`
-  - Resultado: pretest 1/3 · quiz 5/5 (100%) · 2026-11-30
+  - Inicio: 2026-11-30 18:42
+  - Resultado: pretest 1/3 · quiz 5/5 (100%) · 2026-11-30 · tiempo 26 min (est. 22) · r = 2,17
 - [~] 1.2 <Subtema> (~10 min)
   - Fuente: `slides/git.pptx` diapositivas 12–20
   - Puntos clave: …
@@ -77,23 +79,46 @@ Estados de un subtema:
 - `[x]` aprobado (llegó al umbral)
 - `[!]` aprobado con deuda: no llegó al umbral después de la revancha. Sus conceptos quedan en la cola de repaso.
 
-### Tiempo y progreso
+### Tiempo, factor de ritmo y progreso
 El plan se mide en **tiempo de estudio**, no en días. El alumno decide cuándo y cuánto estudia, así que nunca propongas un reparto por días ni un ritmo diario.
 
-**Tiempo de cada paso del plan:**
-| Paso | Tiempo |
+#### Estimación por paso
+| Paso | Tiempo estimado |
 |---|---|
-| Subtema | los minutos de lectura estimados + **8 min** de actividades (pretest ~1, recuerdo libre ~2, quiz ~5) |
-| Quiz intermedio | **10 min** por tema |
-| Examen final | la duración del examen real según `config.md`, o **30 min** si no está |
+| Subtema | `minutos de lectura × f`, donde `f` es el **factor de ritmo** del alumno |
+| Quiz intermedio | **10 min** por tema (fijo) |
+| Examen final | la duración del examen real según `config.md`, o **30 min** si no está (fijo) |
 
-- El **tiempo total** es la suma de todos los pasos. Se calcula en `init` y se recalcula cuando cambia el plan.
-- El **progreso** es la suma de los pasos terminados dividida por el total:
-  - Los subtemas `[x]` y `[!]` cuentan completos; `[~]` y `[ ]` no cuentan.
-  - El quiz intermedio y el examen final cuentan cuando están hechos.
-  - Los repasos espaciados **no** forman parte del total: son aparte y no mueven la barra.
+#### Factor de ritmo `f`
+`f` resume cuánto tarda el alumno en estudiar un subtema completo (pretest, lectura, recuerdo libre, quiz y revancha, incluidas las preguntas al tutor) por cada minuto de lectura estimada. Se aprende de las mediciones, como el peso de un modelo.
+
+- **Valor inicial**, calculado en `init`: `f₀ = Σ(lectura + 8) / Σ lectura` sobre todos los subtemas. Son 8 min de actividades por subtema, así que con subtemas de 12 min da aproximadamente 1,67. Se redondea a 2 decimales.
+- **Medición** (solo en subtemas):
+  - Al empezar el pretest, guardá la hora de inicio con `date '+%Y-%m-%d %H:%M'` en la línea del subtema: `Inicio: 2026-11-30 18:42`.
+  - Al cerrar el subtema, tomá la hora de fin. El tiempo real es la diferencia en minutos.
+  - La medición observada es `r = tiempo real / minutos de lectura del subtema`.
+- **Descartar la medición** (el factor no cambia y se anota "no medido") cuando:
+  - el subtema se retomó en otra sesión (estaba `[~]` al empezar el `/study:next`), o pasaron más de 3 horas entre el inicio y el fin;
+  - `r < 0,25·f` o `r > 4·f`: casi seguro quedó la sesión abierta o se salteó parte del subtema.
+- **Actualización**, un paso pequeño hacia la observación:
+  - `f ← f + α · (r − f)`
+  - `α = max(0,15 ; 1/(n+1))`, donde `n` es la cantidad de mediciones válidas, contando esta.
+
+  Es descenso por gradiente sobre el error cuadrático con una tasa de aprendizaje que decae: la primera medición mueve el factor un 50%, la segunda un 33%, la tercera un 25%, y a partir de la sexta queda fijo en 15%. Así se adapta rápido al principio y después no lo desestabiliza una sesión rara.
+- Los quizzes intermedios y el examen final **no** actualizan `f`: miden otra cosa y tienen estimación fija.
+
+#### Registro
+- En el encabezado de `plan.md`: `Factor de ritmo: 1,82 (inicial 1,67 · 4 mediciones)`.
+- En el resultado del subtema: `· tiempo 26 min (est. 22) · r = 2,17`, o `· tiempo no medido`.
+- En `log.md`: la medición (`r`) y el factor antes y después, en la columna "tiempo".
+
+#### Progreso
+- **Hecho:** suma del tiempo real de los pasos terminados. Si un paso no tiene medición, se usa su estimación.
+- **Restante:** suma de las estimaciones de los pasos que faltan, con el `f` **actual**.
+- **Total:** hecho + restante. **Progreso** = hecho / total.
+- Los subtemas `[x]` y `[!]` cuentan como terminados; `[~]` y `[ ]` como restantes. El quiz intermedio y el examen final cuentan cuando están hechos. Los repasos espaciados **no** entran: son aparte y no mueven la barra.
 - **Barra:** 20 caracteres, `█` para lo hecho y `░` para lo que falta, más el porcentaje y los tiempos. Por ejemplo: `██████░░░░░░░░░░░░░░ 32% · 2 h 05 min de 6 h 30 min · quedan ~4 h 25 min`.
-- Las líneas "Tiempo total estimado" y "Progreso" de `plan.md` se actualizan **cada vez que se termina un paso del plan**.
+- Las líneas "Tiempo total estimado", "Progreso" y "Factor de ritmo" de `plan.md` se actualizan **cada vez que se termina un paso del plan**. Cuando cambia `f`, cambia el restante: el total se va corrigiendo solo.
 
 Los **puntos clave** (3 a 5 por subtema) son el estándar con el que se evalúan el recuerdo libre y las preguntas. Cada uno tiene que ser una afirmación concreta, no un título.
 
@@ -155,10 +180,10 @@ El formato está en `obsidian.md`.
 ```markdown
 # Historial
 
-| fecha | actividad | alcance | resultado | calibración |
-|---|---|---|---|---|
-| 2026-11-30 | quiz subtema | 1.2 | 4/5 (80%) | conf 4: 2/2 ✅ · conf 3: 1/2 |
-| 2026-11-30 | repaso | 6 conceptos | 5/6 | — |
+| fecha | actividad | alcance | resultado | calibración | tiempo |
+|---|---|---|---|---|---|
+| 2026-11-30 | subtema | 1.2 | 4/5 (80%) | conf 4: 2/2 ✅ · conf 3: 1/2 | 26 min (est. 22) · r 2,17 · f 1,67 → 1,92 |
+| 2026-11-30 | repaso | 6 conceptos | 5/6 | — | — |
 ```
 
 La columna de **calibración** resume, para cada nivel de confianza, cuántas respuestas fueron correctas. `/study:status` la usa para decirle al alumno si está sobreestimando o subestimando lo que sabe.

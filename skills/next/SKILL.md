@@ -15,7 +15,7 @@ Después leé `study/config.md`, `study/plan.md` y `study/reviews.md`. Si `confi
 Durante **todo** el ciclo valen las reglas de `tutor.md`: el alumno puede preguntar teoría en cualquier momento.
 
 ## 0. Encabezado
-Si `plan.md` no tiene las líneas "Tiempo total estimado" y "Progreso" (planes creados con una versión anterior del plugin), calculalas como indica "Tiempo y progreso" en `state-files.md` y agregalas antes de seguir.
+Si `plan.md` no tiene las líneas "Tiempo total estimado", "Factor de ritmo" y "Progreso" (planes creados con una versión anterior del plugin), calculalas como indica "Tiempo, factor de ritmo y progreso" en `state-files.md` y agregalas antes de seguir. Los subtemas ya terminados quedan como "no medido".
 
 Mostrá dos líneas de estado, por ejemplo:
 > **Tema 2/5 · Subtema 2.3 · 6 repasos vencidos**
@@ -37,7 +37,7 @@ Recorré `plan.md` en orden y quedate con el **primero** que aplique:
 ---
 
 ## Ciclo de subtema
-Marcá el subtema como `[~]` en `plan.md` y avanzá por estos pasos.
+Marcá el subtema como `[~]` en `plan.md`, guardá la hora de inicio (`Inicio:` con `date '+%Y-%m-%d %H:%M'`) y avanzá por estos pasos. Si el subtema ya estaba `[~]` de una sesión anterior, no cambies el inicio: esa medición se va a descartar.
 
 ### A. Pretest (2 o 3 preguntas, ~1 min)
 - Explicale el motivo en una línea: "Antes de leer, 3 preguntas sobre lo que viene. Fallarlas es normal y ayuda a fijar lo que leas después."
@@ -83,9 +83,13 @@ El puntaje se calcula **solo con las preguntas del subtema actual**, contando lo
 ### F. Cierre
 - Hacé el registro que pide `quiz-protocol.md`.
 - Con Obsidian, actualizá el frontmatter de la lectura (estado, puntaje, fecha) y reescribí `study/Inicio.md`.
-- Recalculá el progreso y actualizá las líneas "Progreso" y "Tiempo total estimado" de `plan.md`, como indica "Tiempo y progreso" en `state-files.md`.
+- **Medí el tiempo y ajustá el factor:** tomá la hora de fin con `date`, calculá el tiempo real y `r`, y aplicá la regla de descarte y la actualización de `f`, según "Tiempo, factor de ritmo y progreso" en `state-files.md`. Registralo en el subtema, en `log.md` y en la línea "Factor de ritmo".
+- Recalculá el progreso con el `f` nuevo y actualizá las líneas "Progreso" y "Tiempo total estimado" de `plan.md`.
 - Mostrá el resumen y la **barra de progreso actualizada**, señalando cuánto avanzó en este paso. Por ejemplo:
   > `██████░░░░░░░░░░░░░░ 32%` (+4%) · 2 h 05 min de 6 h 30 min · quedan ~4 h 25 min
+  > ⏱ Este subtema: 26 min (estimado 22) · factor de ritmo 1,67 → 1,92
+
+  Si la medición se descartó, decilo en una línea ("no lo medí porque retomaste de otra sesión").
 - Mostrá el próximo paso con su duración estimada ("Siguiente: 2.4 Ciclo de vida, ~20 min") y preguntá si sigue con `/study:next` o si corta acá.
 
 ---

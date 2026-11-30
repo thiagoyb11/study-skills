@@ -69,7 +69,7 @@ Si el material es muy grande (más de unas 150 páginas), podés leer cada archi
 
 ## 4. Escribir los archivos
 - `study/config.md`
-- `study/plan.md`, con todos los subtemas en `[ ]`, el tiempo total estimado y la barra de progreso en 0%.
+- `study/plan.md`, con todos los subtemas en `[ ]`, el factor de ritmo inicial, el tiempo total estimado y la barra de progreso en 0%.
 - `study/reviews.md` y `study/log.md`, vacíos y con sus encabezados.
 - La carpeta `study/lecturas/` queda vacía: el texto de cada subtema lo escribe `/study:next` cuando llega a ese subtema.
 - **Con Obsidian:**
@@ -79,7 +79,7 @@ Si el material es muy grande (más de unas 150 páginas), podés leer cada archi
 
 ## 5. Mostrar el plan
 - El árbol de temas y subtemas con los minutos estimados de cada uno y el subtotal por tema.
-- El **tiempo total estimado**, calculado como indica "Tiempo y progreso" en `state-files.md`, separando lectura y actividades. Por ejemplo: "~6 h 30 min en total: 4 h 10 min de lectura + 2 h 20 min de quizzes y actividades".
+- El **tiempo total estimado**, calculado como indica "Tiempo, factor de ritmo y progreso" en `state-files.md`, con el factor inicial `f₀`. Explicale en una línea que el factor se ajusta a su ritmo real con cada `/study:next`, así que la estimación mejora a medida que estudia. Por ejemplo: "~6 h 30 min en total: 4 h 10 min de lectura + 2 h 20 min de quizzes y actividades".
 - **No armes un cronograma por días.** El alumno decide cuándo estudia. Aclarale que cada `/study:next` es un paso de entre 15 y 25 minutos y que puede hacer los que quiera por sesión.
 - Explicale el ciclo en 3 líneas: cada `/study:next` hace primero los repasos del día y después el siguiente paso (subtema → quiz; tema completo → quiz intermedio; todo completo → examen final).
 - Con Obsidian, abrí `study/Inicio.md` en Obsidian (ver `obsidian.md`) y avisale que ahí va a ver el plan y su avance.

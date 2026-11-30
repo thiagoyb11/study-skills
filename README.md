@@ -41,7 +41,7 @@ cada /study:next:
   └─ al terminar cada paso: barra de progreso actualizada (tiempo hecho / total)
 ```
 
-El plan se mide en **horas totales**: lectura estimada más el tiempo de las actividades. No hay cronograma por días: vos decidís cuándo y cuánto estudiar, y cada `/study:next` es un paso de 15 a 25 minutos.
+El plan se mide en **horas totales**. La estimación de cada subtema es `minutos de lectura × factor de ritmo`, y el factor **se aprende de tu ritmo real**. Con cada `/study:next` se compara el tiempo estimado con el que tardaste y el factor se corrige un paso chico hacia lo observado, como el peso de un modelo: `f ← f + α·(r − f)`, con una tasa de aprendizaje que decae y descarte de valores atípicos (por ejemplo, si dejaste la sesión abierta). Así el "quedan ~X h" se va volviendo más preciso. No hay cronograma por días: vos decidís cuándo y cuánto estudiar, y cada `/study:next` es un paso de 15 a 25 minutos.
 
 ### Comandos
 

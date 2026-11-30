@@ -9,7 +9,7 @@ Leé `../../references/state-files.md` (relativo al directorio base de esta skil
 
 No hagas preguntas ni cuestionarios: es una vista de solo lectura. La única excepción: si `config.md` dice `obsidian: sí`, reescribí `study/Inicio.md` con los datos actualizados, siguiendo `../../references/obsidian.md`. Mostrá:
 
-1. **Progreso general:** la barra, con el tiempo hecho, el total y lo que queda, calculados como indica "Tiempo y progreso" en `state-files.md`. Agregá la fecha y el formato del examen, si están en `config.md`, solo como dato: no sugieras ritmos ni repartos por días.
+1. **Progreso general:** la barra, con el tiempo hecho, el total y lo que queda, calculados como indica "Tiempo, factor de ritmo y progreso" en `state-files.md`. Mostrá también el factor de ritmo: el actual, el inicial y cuántas mediciones tiene, con la evolución de las últimas mediciones de `log.md` (por ejemplo, `1,67 → 1,92 → 1,85 → 1,82`). Si `f` es mayor que el inicial, el alumno estudia más despacio que la estimación por defecto; si es menor, más rápido. Agregá la fecha y el formato del examen, si están en `config.md`, solo como dato: no sugieras ritmos ni repartos por días.
 2. **Avance por tema:** una barra por tema, más una línea por subtema con su estado (`[x]`, `[!]`, `[~]` o `[ ]`), sus minutos y su puntaje. Marcá los `[!]`.
 3. **Lo que falta, por peso:** si quedan temas de peso alto sin estudiar, mencionalos con su tiempo estimado, para que el alumno decida qué priorizar.
 4. **Repasos:** cuántos están vencidos hoy, cuántos vencen en los próximos 3 días, cuántos con `⚠ falsa seguridad` y cuántos ya aprendidos.
