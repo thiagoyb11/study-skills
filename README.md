@@ -2,9 +2,9 @@
 
 Skills para estudio asistido por agentes de IA.
 
-Plugin de [Claude Code](https://claude.com/claude-code) que convierte tu material (PDFs, presentaciones, apuntes, exámenes viejos) en un plan de estudio por bloques cortos, con cuestionarios interactivos en la terminal, un tutor de teoría y repaso espaciado de lo que fallás.
+Plugin de [Claude Code](https://claude.com/claude-code) que convierte la bibliografía de tu carpeta (PDFs, presentaciones, apuntes, exámenes viejos) en un plan de estudio por bloques cortos. El agente escribe la teoría y los ejemplos de cada bloque a partir de ese material, y suma cuestionarios interactivos en la terminal, un tutor de teoría y repaso espaciado de lo que fallás.
 
-> *Claude Code plugin that turns your study materials into short reading blocks with interactive terminal quizzes, an on-demand tutor and spaced review of your mistakes. Built on evidence-based learning techniques. Skills are written in Spanish but answer in your language.*
+> *Claude Code plugin that turns the bibliography in your folder into short study blocks (theory + examples written by the agent from your materials), with interactive terminal quizzes, an on-demand tutor and spaced review of your mistakes. Built on evidence-based learning techniques. Skills are written in Spanish but answer in your language.*
 
 ## Instalación
 
@@ -33,7 +33,8 @@ Abrí Claude Code en la carpeta de la materia y:
 
 cada /study:next:
   0. repasos espaciados que vencen hoy (siempre primero)
-  1. subtema:  pretest → lectura (o explicación del tutor) → recuerdo libre → quiz corto → umbral 80%
+  1. subtema:  pretest → lectura escrita por el agente desde tu bibliografía (teoría + ejemplos)
+               → recuerdo libre → quiz corto → umbral 80%
                └─ si no llega: re-explicación de lo fallado → revancha
   2. tema completo → quiz intermedio, con preguntas intercaladas
   3. todo completo → examen final largo → errores por tema → repaso dirigido
@@ -73,6 +74,7 @@ Todo queda en `.study/`, dentro de la carpeta de la materia. Son archivos Markdo
 |---|---|
 | `config.md` | Examen (fecha, formato, escala, umbral), temas con su peso, fuentes, lo que no entra |
 | `plan.md` | Temas → subtemas con fuente exacta, tiempo estimado, puntos clave, estado y resultados |
+| `lecturas/<id>.md` | Texto de estudio de cada subtema (teoría + ejemplos), escrito desde la bibliografía con citas a la fuente |
 | `reviews.md` | Cola de repaso espaciado por concepto: prioridad, racha y próxima fecha |
 | `log.md` | Historial de sesiones con puntajes y calibración |
 
@@ -83,7 +85,7 @@ Los formatos están en [`references/state-files.md`](references/state-files.md).
 ```
 .claude-plugin/        plugin.json y marketplace.json
 skills/<comando>/      una skill por comando
-references/            protocolo compartido: cuestionarios, tutor, archivos de estado
+references/            protocolo compartido: lecturas, cuestionarios, tutor, archivos de estado
 ```
 
 ## Contribuir

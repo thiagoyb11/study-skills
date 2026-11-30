@@ -49,6 +49,7 @@ Si el material es muy grande (más de unas 150 páginas), podés leer cada archi
 - `.study/config.md`
 - `.study/plan.md`, con todos los subtemas en `[ ]`.
 - `.study/reviews.md` y `.study/log.md`, vacíos y con sus encabezados.
+- La carpeta `.study/lecturas/` queda vacía: el texto de cada subtema lo escribe `/study:next` cuando llega a ese subtema.
 
 ## 5. Mostrar el plan
 - El árbol de temas y subtemas con los minutos estimados, y el total de horas.

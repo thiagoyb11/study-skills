@@ -3,7 +3,8 @@
 Todos los cuestionarios del plugin siguen estas reglas: pretest, quiz de subtema, intermedio, examen final, quiz suelto y repaso.
 
 ## Diseño de las preguntas
-- **Fuente:** las preguntas salen del material del alumno (las fuentes de `.study/config.md`) y de los **puntos clave** del subtema en `.study/plan.md`. No uses conocimiento genérico que contradiga a la cátedra.
+- **Fuente:** las preguntas salen de la lectura del subtema (`.study/lecturas/<id>.md`), de los **puntos clave** en `.study/plan.md` y de la bibliografía (las fuentes de `.study/config.md`). No uses conocimiento genérico que contradiga a la cátedra.
+  - En el quiz de un subtema, toda pregunta tiene que poder responderse con lo que el alumno leyó en esa lectura.
 - **Única respuesta correcta.** Si dudás de que una pregunta tenga una sola respuesta defendible según el material, descartala.
 - **Distractores creíbles:** errores que la gente realmente comete o conceptos vecinos que se confunden. Nada de opciones absurdas.
 - **Estilo:** si hay exámenes anteriores entre las fuentes, imitá su largo, su tono y sus tipos de pregunta. No copies preguntas.

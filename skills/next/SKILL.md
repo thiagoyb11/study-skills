@@ -1,6 +1,6 @@
 ---
 name: next
-description: Ciclo principal de estudio. Hace primero los repasos espaciados que vencen hoy y después el siguiente paso del plan. Ese paso puede ser un subtema (pretest, lectura con tutor, recuerdo libre y quiz corto con umbral para avanzar), el quiz intermedio de un tema terminado o el examen final. Usar con /study:next cada vez que el alumno se sienta a estudiar o quiere seguir.
+description: Ciclo principal de estudio. Hace primero los repasos espaciados que vencen hoy y después el siguiente paso del plan. Ese paso puede ser un subtema (pretest, lectura de teoría y ejemplos escrita desde la bibliografía de la carpeta, recuerdo libre y quiz corto con umbral para avanzar), el quiz intermedio de un tema terminado o el examen final. Usar con /study:next cada vez que el alumno se sienta a estudiar o quiere seguir.
 ---
 
 # Siguiente paso de estudio
@@ -42,16 +42,15 @@ Marcá el subtema como `[~]` en `plan.md` y avanzá por estos pasos.
 - Feedback mínimo: solo ✅/❌, **sin explicación**, porque la respuesta la va a encontrar leyendo.
 - No cargues nada en `reviews.md`.
 
-### B. Lectura guiada
-- Indicá qué leer: archivo, páginas o diapositivas, y el tiempo estimado.
-- Dale como **objetivos** las preguntas del pretest, reformuladas: "Mientras leés, buscá: …".
-- Ofrecé dos caminos:
-  - **Leer el material** y escribir "listo" al terminar, preguntando lo que quiera mientras tanto.
-  - **Que el tutor se lo explique.** En ese caso dalo en bloques cortos, siguiendo `tutor.md`, con preguntas de chequeo en el medio.
-- Terminá el turno y esperá.
+### B. Lectura (teoría + ejemplos, escrita por el agente)
+- Leé `../../references/lectura.md`.
+- Si no existe `.study/lecturas/<id>.md`, **escribilo** a partir de la bibliografía del subtema, siguiendo esa guía. Anotá la ruta en el subtema de `plan.md` (`Lectura: .study/lecturas/<id>.md`).
+- Antes de la primera sección, dale como **objetivos** las preguntas del pretest, reformuladas: "Mientras leés, buscá: …".
+- Presentá la lectura **por secciones**, como indica `lectura.md`. El alumno avanza con "seguir" y puede preguntar en cualquier momento.
+- Si prefiere estudiar del original, indicá el archivo y las páginas, y esperá a que escriba "listo".
 
 ### C. Recuerdo libre (~2 min)
-- Cuando diga "listo", pedile: "Sin mirar el material, escribí lo que recordás de este subtema: las ideas principales, en 3 a 6 líneas o en viñetas."
+- Al terminar la lectura, pedile: "Sin mirar el texto, escribí lo que recordás de este subtema: las ideas principales, en 3 a 6 líneas o en viñetas."
 - Comparalo con los **puntos clave**:
   - ✅ lo que cubrió bien.
   - ⚠️ lo que dijo a medias o con imprecisiones, corregido.

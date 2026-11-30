@@ -45,6 +45,7 @@ Quiz intermedio: — (o "2026-12-01 · 10/12 · 83%")
 - [x] 1.1 <Subtema> (~12 min)
   - Fuente: `teoria/01-git.pdf` p. 3–8
   - Puntos clave: <idea 1>; <idea 2>; <idea 3>
+  - Lectura: `.study/lecturas/1.1.md`
   - Resultado: pretest 1/3 · quiz 5/5 (100%) · 2026-11-30
 - [~] 1.2 <Subtema> (~10 min)
   - Fuente: `slides/git.pptx` diapositivas 12–20
@@ -66,6 +67,12 @@ Estados de un subtema:
 - `[!]` aprobado con deuda: no llegó al umbral después de la revancha. Sus conceptos quedan en la cola de repaso.
 
 Los **puntos clave** (3 a 5 por subtema) son el estándar con el que se evalúan el recuerdo libre y las preguntas. Cada uno tiene que ser una afirmación concreta, no un título.
+
+---
+
+## `.study/lecturas/<id>.md`: texto de estudio de cada subtema
+
+Es la teoría y los ejemplos que escribe el agente a partir de la bibliografía, la primera vez que se estudia el subtema. El formato y las reglas están en `lectura.md`. Las preguntas de los quizzes tienen que poder responderse con este texto.
 
 ---
 
