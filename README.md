@@ -118,6 +118,10 @@ skills/<comando>/      una skill por comando
 references/            protocolo compartido: lecturas, cuestionarios, tutor, archivos de estado, Obsidian
 ```
 
+## Roadmap
+
+El plan a futuro (motor determinístico, formato de datos estable y una app con interfaz propia) está en [`ROADMAP.md`](ROADMAP.md).
+
 ## Contribuir
 
 Issues y PRs bienvenidos.
