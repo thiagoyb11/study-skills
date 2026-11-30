@@ -47,6 +47,9 @@ Además hay una **configuración global** del plugin, compartida por todas las m
 ```markdown
 # Plan
 
+Tiempo total estimado: 6 h 30 min (lectura 4 h 10 min + actividades 2 h 20 min)
+Progreso: ██████░░░░░░░░░░░░░░ 32% · 2 h 05 min de 6 h 30 min · quedan ~4 h 25 min
+
 ## T1. <Tema> — [en curso]
 Quiz intermedio: — (o "2026-12-01 · 10/12 · 83%")
 
@@ -73,6 +76,24 @@ Estados de un subtema:
 - `[~]` en curso
 - `[x]` aprobado (llegó al umbral)
 - `[!]` aprobado con deuda: no llegó al umbral después de la revancha. Sus conceptos quedan en la cola de repaso.
+
+### Tiempo y progreso
+El plan se mide en **tiempo de estudio**, no en días. El alumno decide cuándo y cuánto estudia, así que nunca propongas un reparto por días ni un ritmo diario.
+
+**Tiempo de cada paso del plan:**
+| Paso | Tiempo |
+|---|---|
+| Subtema | los minutos de lectura estimados + **8 min** de actividades (pretest ~1, recuerdo libre ~2, quiz ~5) |
+| Quiz intermedio | **10 min** por tema |
+| Examen final | la duración del examen real según `config.md`, o **30 min** si no está |
+
+- El **tiempo total** es la suma de todos los pasos. Se calcula en `init` y se recalcula cuando cambia el plan.
+- El **progreso** es la suma de los pasos terminados dividida por el total:
+  - Los subtemas `[x]` y `[!]` cuentan completos; `[~]` y `[ ]` no cuentan.
+  - El quiz intermedio y el examen final cuentan cuando están hechos.
+  - Los repasos espaciados **no** forman parte del total: son aparte y no mueven la barra.
+- **Barra:** 20 caracteres, `█` para lo hecho y `░` para lo que falta, más el porcentaje y los tiempos. Por ejemplo: `██████░░░░░░░░░░░░░░ 32% · 2 h 05 min de 6 h 30 min · quedan ~4 h 25 min`.
+- Las líneas "Tiempo total estimado" y "Progreso" de `plan.md` se actualizan **cada vez que se termina un paso del plan**.
 
 Los **puntos clave** (3 a 5 por subtema) son el estándar con el que se evalúan el recuerdo libre y las preguntas. Cada uno tiene que ser una afirmación concreta, no un título.
 

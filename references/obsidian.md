@@ -78,15 +78,17 @@ Cada vez que cambia el estado de un subtema en `plan.md`, actualizá también el
 - En `reviews.md`, la columna "concepto" es un link a la sección de la lectura donde está explicado.
 
 ## Nota de inicio: `study/Inicio.md`
-Es el panel de la materia en Obsidian. Lo crea `init` y lo reescriben `next`, `exam`, `review` y `status` al terminar:
+Es el panel de la materia en Obsidian. Lo crea `init` y lo reescriben `next`, `exam`, `review` y `status` al terminar, así que la barra en Obsidian se actualiza después de cada `/study:next`:
 
 ~~~markdown
 # <Materia>
-Examen: 2026-12-15 (faltan 12 días) · [[…/study/plan|Plan]] · [[…/study/reviews|Repasos]] · [[…/study/log|Historial]]
+[[…/study/plan|Plan]] · [[…/study/reviews|Repasos]] · [[…/study/log|Historial]] · Examen: 2026-12-15
 
 ## Avance
-- T1 Git ██████████ 4/4 · quiz intermedio 83%
-- T2 Maven ████░░░░░░ 1/3
+`██████░░░░░░░░░░░░░░` **32%** · 2 h 05 min de 6 h 30 min · quedan ~4 h 25 min
+
+- T1 Git ██████████ 4/4 · 58 min · quiz intermedio 83%
+- T2 Maven ███░░░░░░░ 1/3 · 20 de 65 min
 …
 **Repasos vencidos hoy:** 6 (2 ⚠ falsa seguridad)
 **Siguiente:** [[…/study/lecturas/2.2 - Ciclo de vida|2.2 Ciclo de vida]]

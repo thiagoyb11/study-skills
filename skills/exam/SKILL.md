@@ -35,7 +35,7 @@ Si quedan subtemas sin estudiar, avisalo y preguntá si quiere hacerlo igual **c
 - Cargá cada error y cada acierto frágil en `study/reviews.md`, con su concepto y subtema, según `state-files.md`.
 - Agregá una fila en `study/log.md`.
 - Si `config.md` dice `obsidian: sí`, reescribí `study/Inicio.md` y usá links a las secciones de las lecturas (ver `../../references/obsidian.md`).
-- Si no fue diagnóstico, completá la sección "Examen final" de `plan.md`.
+- Si no fue diagnóstico, completá la sección "Examen final" de `plan.md` y actualizá el progreso (debería llegar al 100%).
 
 ## Ofrecer el repaso
 Con AskUserQuestion, ofrecé:

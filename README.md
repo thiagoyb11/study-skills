@@ -38,7 +38,10 @@ cada /study:next:
                └─ si no llega: re-explicación de lo fallado → revancha
   2. tema completo → quiz intermedio, con preguntas intercaladas
   3. todo completo → examen final largo → errores por tema → repaso dirigido
+  └─ al terminar cada paso: barra de progreso actualizada (tiempo hecho / total)
 ```
+
+El plan se mide en **horas totales**: lectura estimada más el tiempo de las actividades. No hay cronograma por días: vos decidís cuándo y cuánto estudiar, y cada `/study:next` es un paso de 15 a 25 minutos.
 
 ### Comandos
 
@@ -50,7 +53,7 @@ cada /study:next:
 | `/study:quiz <tema> [n]` | Quiz suelto de un tema o subtema, fuera del orden del plan |
 | `/study:exam` | Examen final en formato real, sin feedback hasta el final. También sirve como diagnóstico |
 | `/study:review [tema]` | Repaso dirigido de los conceptos fallados |
-| `/study:status` | Avance, ritmo hasta el examen, repasos pendientes y calibración |
+| `/study:status` | Barra de progreso (tiempo hecho y restante), avance por tema, repasos pendientes y calibración |
 | `/study:config` | Configuración global: activar o desactivar Obsidian y cambiar la ruta de la bóveda |
 
 ## Integración con Obsidian (opcional)

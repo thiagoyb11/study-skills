@@ -15,10 +15,13 @@ Después leé `study/config.md`, `study/plan.md` y `study/reviews.md`. Si `confi
 Durante **todo** el ciclo valen las reglas de `tutor.md`: el alumno puede preguntar teoría en cualquier momento.
 
 ## 0. Encabezado
-Mostrá una línea de estado, por ejemplo:
-> **Tema 2/5 · Subtema 2.3 · 6 repasos vencidos · examen en 12 días**
+Si `plan.md` no tiene las líneas "Tiempo total estimado" y "Progreso" (planes creados con una versión anterior del plugin), calculalas como indica "Tiempo y progreso" en `state-files.md` y agregalas antes de seguir.
 
-Si el ritmo no alcanza para terminar el plan antes del examen, agregá una advertencia de una línea.
+Mostrá dos líneas de estado, por ejemplo:
+> **Tema 2/5 · Subtema 2.3 · 6 repasos vencidos**
+> `██████░░░░░░░░░░░░░░ 32%` · quedan ~4 h 25 min
+
+No hagas sugerencias sobre días ni sobre ritmo: cuándo y cuánto estudiar lo decide el alumno.
 
 ## 1. Repasos vencidos (siempre primero)
 Si hay conceptos vencidos en `reviews.md`, hacelos antes de avanzar, siguiendo la sección **Repaso espaciado** de abajo. Si hay más de 10, hacé los 10 más prioritarios y avisá cuántos quedan. Después seguí con el paso 2, salvo que el alumno quiera cortar.
@@ -80,8 +83,10 @@ El puntaje se calcula **solo con las preguntas del subtema actual**, contando lo
 ### F. Cierre
 - Hacé el registro que pide `quiz-protocol.md`.
 - Con Obsidian, actualizá el frontmatter de la lectura (estado, puntaje, fecha) y reescribí `study/Inicio.md`.
-- Mostrá el resumen y el próximo paso. Preguntá si sigue con `/study:next` o si corta acá.
-- Si ya lleva unos 4 subtemas seguidos, sugerí un descanso.
+- Recalculá el progreso y actualizá las líneas "Progreso" y "Tiempo total estimado" de `plan.md`, como indica "Tiempo y progreso" en `state-files.md`.
+- Mostrá el resumen y la **barra de progreso actualizada**, señalando cuánto avanzó en este paso. Por ejemplo:
+  > `██████░░░░░░░░░░░░░░ 32%` (+4%) · 2 h 05 min de 6 h 30 min · quedan ~4 h 25 min
+- Mostrá el próximo paso con su duración estimada ("Siguiente: 2.4 Ciclo de vida, ~20 min") y preguntá si sigue con `/study:next` o si corta acá.
 
 ---
 
@@ -90,6 +95,7 @@ El puntaje se calcula **solo con las preguntas del subtema actual**, contando lo
 - **Intercaladas:** subtemas del tema mezclados en orden aleatorio, nunca agrupados por subtema. Le das más peso a los subtemas `[!]` y a los conceptos de la cola.
 - Sumá 2 preguntas de **temas anteriores**, si hay.
 - Guardá el resultado en el encabezado del tema en `plan.md`, por ejemplo "Quiz intermedio: 2026-12-01 · 10/12 · 83%", y marcá el tema como `[completo]`.
+- Actualizá el progreso y mostrá la barra, igual que en el cierre del subtema.
 - Si un subtema sale por debajo del umbral, no hay bloqueo: sus conceptos entran a la cola de repaso. Avisá cuáles conviene releer.
 
 ---

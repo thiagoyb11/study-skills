@@ -1,6 +1,6 @@
 ---
 name: status
-description: Muestra cómo va el estudio. Incluye el avance del plan por tema, los puntajes, los repasos vencidos y pendientes, los días hasta el examen, el ritmo necesario y la calibración de confianza. Usar con /study:status.
+description: Muestra cómo va el estudio. Incluye la barra de progreso con el tiempo hecho y el que falta, el avance por tema, los puntajes, los repasos pendientes y la calibración de confianza. Usar con /study:status.
 ---
 
 # Estado del estudio
@@ -9,9 +9,9 @@ Leé `../../references/state-files.md` (relativo al directorio base de esta skil
 
 No hagas preguntas ni cuestionarios: es una vista de solo lectura. La única excepción: si `config.md` dice `obsidian: sí`, reescribí `study/Inicio.md` con los datos actualizados, siguiendo `../../references/obsidian.md`. Mostrá:
 
-1. **Examen:** fecha, días que faltan y formato.
-2. **Avance del plan:** un árbol compacto de temas con barras de progreso, más una línea por subtema con su estado (`[x]`, `[!]`, `[~]` o `[ ]`) y su puntaje. Marcá los `[!]`.
-3. **Ritmo:** subtemas que faltan contra días disponibles (dejando 1 o 2 días para el final), y cuántos subtemas por día hacen falta. Si no llega, sugerí qué priorizar según el peso de cada tema.
+1. **Progreso general:** la barra, con el tiempo hecho, el total y lo que queda, calculados como indica "Tiempo y progreso" en `state-files.md`. Agregá la fecha y el formato del examen, si están en `config.md`, solo como dato: no sugieras ritmos ni repartos por días.
+2. **Avance por tema:** una barra por tema, más una línea por subtema con su estado (`[x]`, `[!]`, `[~]` o `[ ]`), sus minutos y su puntaje. Marcá los `[!]`.
+3. **Lo que falta, por peso:** si quedan temas de peso alto sin estudiar, mencionalos con su tiempo estimado, para que el alumno decida qué priorizar.
 4. **Repasos:** cuántos están vencidos hoy, cuántos vencen en los próximos 3 días, cuántos con `⚠ falsa seguridad` y cuántos ya aprendidos.
 5. **Calibración**, a partir de `log.md`: el porcentaje de aciertos con cada nivel de confianza (1 a 4). Interpretalo en una línea:
    - Confianza 4 con menos del 90% de aciertos: sobreestimás lo que sabés.
