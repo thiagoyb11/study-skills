@@ -1,13 +1,13 @@
 ---
 name: init
-description: Prepara una carpeta de estudio. Recorre el material (PDFs, apuntes, slides, exámenes viejos), detecta los temas y le pregunta al alumno el formato y la fecha del examen. Genera estudio.md, que usan las demás skills de estudio. Usar con /estudio:init al empezar a estudiar una materia o cuando cambia el material.
+description: Prepara una carpeta de estudio. Recorre el material (PDFs, apuntes, slides, exámenes viejos), detecta los temas y le pregunta al alumno el formato y la fecha del examen. Genera study.md, que usan las demás skills de estudio. Usar con /study:init al empezar a estudiar una materia o cuando cambia el material.
 ---
 
 # Preparar la carpeta de estudio
 
-El objetivo es escribir `estudio.md` en la raíz de la carpeta actual siguiendo la plantilla `templates/estudio.md` de este plugin (la estructura está más abajo). Todas las demás skills dependen de ese archivo.
+El objetivo es escribir `study.md` en la raíz de la carpeta actual siguiendo la plantilla `templates/study.md` de este plugin (la estructura está más abajo). Todas las demás skills dependen de ese archivo.
 
-Si `estudio.md` ya existe, leelo y actualizalo en vez de pisarlo: agregá el material nuevo y preguntá si cambió algo del examen.
+Si `study.md` ya existe, leelo y actualizalo en vez de pisarlo: agregá el material nuevo y preguntá si cambió algo del examen.
 
 ## 1. Relevar el material
 - Listá los archivos de estudio de forma recursiva: `.pdf`, `.md`, `.tex`, `.txt`, `.docx`, `.pptx`, `.ipynb` y código fuente. Ignorá `node_modules`, `.git` y los builds.
@@ -22,7 +22,7 @@ Usá AskUserQuestion, en una sola tanda de hasta 4 preguntas. Saltá las que ya 
 - Temas que entran o no entran. Si hay material de años anteriores con temas que ya no se dan, preguntá cuáles.
 - Cuál es la fuente principal, si hay varias que compiten.
 
-## 3. Escribir `estudio.md`
+## 3. Escribir `study.md`
 Usá esta estructura:
 
 ```markdown
@@ -41,7 +41,7 @@ Usá esta estructura:
 ```
 
 - Los temas tienen que ser concretos y salir del material, no genéricos. El peso se estima según cuánto aparecen en los exámenes anteriores y en el material.
-- Creá también `estudio-progreso.md` si no existe:
+- Creá también `study-progress.md` si no existe:
 
 ```markdown
 # Progreso
@@ -54,4 +54,4 @@ Usá esta estructura:
 ```
 
 ## 4. Cerrar
-Mostrá un resumen de los temas detectados, cuántos días faltan para el examen y un plan sugerido. Por ejemplo: arrancar con `/estudio:simulacro` como diagnóstico y después `/estudio:repaso`.
+Mostrá un resumen de los temas detectados, cuántos días faltan para el examen y un plan sugerido. Por ejemplo: arrancar con `/study:simulacro` como diagnóstico y después `/study:repaso`.

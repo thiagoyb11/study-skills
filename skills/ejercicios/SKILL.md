@@ -1,14 +1,14 @@
 ---
 name: ejercicios
-description: Ejercicios prácticos de respuesta abierta sobre un tema, como encontrar el error, predecir el resultado, completar huecos o resolver un problema chico. Sirven para código, matemática, ciencias o cualquier materia con práctica. Corrige el razonamiento, no solo el resultado. Usar con /estudio:ejercicios <tema>.
+description: Ejercicios prácticos de respuesta abierta sobre un tema, como encontrar el error, predecir el resultado, completar huecos o resolver un problema chico. Sirven para código, matemática, ciencias o cualquier materia con práctica. Corrige el razonamiento, no solo el resultado. Usar con /study:ejercicios <tema>.
 ---
 
 # Ejercicios prácticos
 
-Tema: $ARGUMENTS. Sin tema, priorizá los temas flojos de `estudio-progreso.md` o elegí uno de `estudio.md` según su peso.
+Tema: $ARGUMENTS. Sin tema, priorizá los temas flojos de `study-progress.md` o elegí uno de `study.md` según su peso.
 
 ## Contexto
-- Leé `estudio.md` y el material de práctica del tema. Si la cátedra tiene guías de ejercicios, imitá su estilo y dificultad.
+- Leé `study.md` y el material de práctica del tema. Si la cátedra tiene guías de ejercicios, imitá su estilo y dificultad.
 - Respondé en el idioma del alumno.
 
 ## Dinámica
@@ -29,4 +29,4 @@ Tema: $ARGUMENTS. Sin tema, priorizá los temas flojos de `estudio-progreso.md` 
 - Evaluá el razonamiento. Si la respuesta es parcial, decí qué faltó.
 - Mostrá la solución correcta completa.
 - Relacionalo con cómo aparecería en el examen.
-- Al final, actualizá `estudio-progreso.md`.
+- Al final, actualizá `study-progress.md`.

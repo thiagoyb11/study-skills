@@ -12,35 +12,35 @@ Dentro de Claude Code:
 
 ```
 /plugin marketplace add thiagoyb11/study-skills
-/plugin install estudio@study-skills
+/plugin install study@study-skills
 ```
 
 ## Uso
 
 1. Abrí Claude Code en la carpeta de la materia, donde tengas los PDFs, apuntes y exámenes.
-2. Corré `/estudio:init`. Revisa el material, te hace algunas preguntas (fecha, formato del examen, qué entra) y genera `estudio.md`.
+2. Corré `/study:init`. Revisa el material, te hace algunas preguntas (fecha, formato del examen, qué entra) y genera `study.md`.
 3. Estudiá:
 
 | Comando | Qué hace |
 |---|---|
-| `/estudio:init` | Arma `estudio.md` con los temas, el peso de cada uno, el material, el formato del examen y lo que no entra |
-| `/estudio:explicar <tema>` | Explica el tema con tu material: conceptos, ejemplo, trampas de examen |
-| `/estudio:quiz <tema> [n]` | Preguntas de a una, con corrección y por qué cada opción incorrecta está mal |
-| `/estudio:simulacro` | Examen completo en el formato real, sin feedback hasta el final, con nota y desempeño por tema |
-| `/estudio:ejercicios <tema>` | Ejercicios de respuesta abierta: encontrar el error, predecir el resultado, resolver. Corrige el razonamiento |
-| `/estudio:flashcards <tema>` | Rondas rápidas para memorizar; repite las que fallás |
-| `/estudio:repaso` | Ataca tus temas flojos y te muestra cómo venís y cuántos días faltan |
+| `/study:init` | Arma `study.md` con los temas, el peso de cada uno, el material, el formato del examen y lo que no entra |
+| `/study:explicar <tema>` | Explica el tema con tu material: conceptos, ejemplo, trampas de examen |
+| `/study:quiz <tema> [n]` | Preguntas de a una, con corrección y por qué cada opción incorrecta está mal |
+| `/study:simulacro` | Examen completo en el formato real, sin feedback hasta el final, con nota y desempeño por tema |
+| `/study:ejercicios <tema>` | Ejercicios de respuesta abierta: encontrar el error, predecir el resultado, resolver. Corrige el razonamiento |
+| `/study:flashcards <tema>` | Rondas rápidas para memorizar; repite las que fallás |
+| `/study:repaso` | Ataca tus temas flojos y te muestra cómo venís y cuántos días faltan |
 
 ### Flujo recomendado
 
 ```
-/estudio:init  →  /estudio:simulacro (diagnóstico)  →  /estudio:repaso + /estudio:quiz de los temas flojos  →  /estudio:simulacro
+/study:init  →  /study:simulacro (diagnóstico)  →  /study:repaso + /study:quiz de los temas flojos  →  /study:simulacro
 ```
 
 ## Cómo funciona
 
-- **`estudio.md`** es la configuración de cada materia: temas con su peso, rutas al material, formato y fecha del examen, y lo que no entra. Lo genera `init`, pero podés editarlo a mano. Hay una plantilla en [`templates/estudio.md`](templates/estudio.md).
-- **`estudio-progreso.md`** guarda lo que vas fallando. `quiz`, `simulacro`, `ejercicios` y `flashcards` escriben ahí, y `repaso` lo usa para insistir en lo que te cuesta hasta que lo superes.
+- **`study.md`** es la configuración de cada materia: temas con su peso, rutas al material, formato y fecha del examen, y lo que no entra. Lo genera `init`, pero podés editarlo a mano. Hay una plantilla en [`templates/study.md`](templates/study.md).
+- **`study-progress.md`** guarda lo que vas fallando. `quiz`, `simulacro`, `ejercicios` y `flashcards` escriben ahí, y `repaso` lo usa para insistir en lo que te cuesta hasta que lo superes.
 - Las preguntas se basan en **tu material**, no en conocimiento genérico. Si tenés exámenes anteriores, se usan para copiar el estilo y estimar el peso de los temas, nunca para copiar preguntas.
 
 Los dos archivos quedan en la carpeta de la materia, así que cada materia tiene su propio progreso.
