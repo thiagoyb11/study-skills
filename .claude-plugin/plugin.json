@@ -1,0 +1,13 @@
+{
+  "name": "estudio",
+  "version": "0.1.0",
+  "description": "Skills para estudiar cualquier materia con Claude Code: explicaciones basadas en tu material, quizzes, simulacros de examen, ejercicios, flashcards y repaso de temas flojos.",
+  "author": {
+    "name": "thiagoyb11",
+    "url": "https://github.com/thiagoyb11"
+  },
+  "homepage": "https://github.com/thiagoyb11/study-skills",
+  "repository": "https://github.com/thiagoyb11/study-skills",
+  "license": "MIT",
+  "keywords": ["estudio", "study", "quiz", "exam", "flashcards", "education"]
+}

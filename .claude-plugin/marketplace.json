@@ -1,0 +1,14 @@
+{
+  "name": "study-skills",
+  "description": "Skills para estudiar cualquier materia con Claude Code a partir de tu propio material.",
+  "owner": {
+    "name": "thiagoyb11"
+  },
+  "plugins": [
+    {
+      "name": "estudio",
+      "source": "./",
+      "description": "Skills para estudiar cualquier materia: init, explicar, quiz, simulacro, ejercicios, flashcards y repaso."
+    }
+  ]
+}
