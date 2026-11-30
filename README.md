@@ -2,9 +2,9 @@
 
 Skills para estudio asistido por agentes de IA.
 
-Plugin de [Claude Code](https://claude.com/claude-code) para estudiar **cualquier materia** con tu propio material: apuntes, PDFs de la cátedra y exámenes anteriores.
+Plugin de [Claude Code](https://claude.com/claude-code) que convierte tu material (PDFs, presentaciones, apuntes, exámenes viejos) en un plan de estudio por bloques cortos, con cuestionarios interactivos en la terminal, un tutor de teoría y repaso espaciado de lo que fallás.
 
-> *Claude Code plugin for studying any subject from your own materials: explanations, quizzes, mock exams, exercises, flashcards and spaced review of weak topics. Skills are written in Spanish but answer in your language.*
+> *Claude Code plugin that turns your study materials into short reading blocks with interactive terminal quizzes, an on-demand tutor and spaced review of your mistakes. Built on evidence-based learning techniques. Skills are written in Spanish but answer in your language.*
 
 ## Instalación
 
@@ -17,37 +17,78 @@ Dentro de Claude Code:
 
 ## Uso
 
-1. Abrí Claude Code en la carpeta de la materia, donde tengas los PDFs, apuntes y exámenes.
-2. Corré `/study:init`. Revisa el material, te hace algunas preguntas (fecha, formato del examen, qué entra) y genera `study.md`.
-3. Estudiá:
+Abrí Claude Code en la carpeta de la materia y:
+
+```
+/study:init     # una vez: arma el plan
+/study:next     # cada vez que te sentás a estudiar
+```
+
+`/study:next` siempre sabe qué toca. En cualquier momento podés preguntarle teoría: funciona como tutor.
+
+### El ciclo
+
+```
+/study:init → temas → subtemas de ~10-15 min de lectura
+
+cada /study:next:
+  0. repasos espaciados que vencen hoy (siempre primero)
+  1. subtema:  pretest → lectura (o explicación del tutor) → recuerdo libre → quiz corto → umbral 80%
+               └─ si no llega: re-explicación de lo fallado → revancha
+  2. tema completo → quiz intermedio, con preguntas intercaladas
+  3. todo completo → examen final largo → errores por tema → repaso dirigido
+```
+
+### Comandos
 
 | Comando | Qué hace |
 |---|---|
-| `/study:init` | Arma `study.md` con los temas, el peso de cada uno, el material, el formato del examen y lo que no entra |
-| `/study:explicar <tema>` | Explica el tema con tu material: conceptos, ejemplo, trampas de examen |
-| `/study:quiz <tema> [n]` | Preguntas de a una, con corrección y por qué cada opción incorrecta está mal |
-| `/study:simulacro` | Examen completo en el formato real, sin feedback hasta el final, con nota y desempeño por tema |
-| `/study:ejercicios <tema>` | Ejercicios de respuesta abierta: encontrar el error, predecir el resultado, resolver. Corrige el razonamiento |
-| `/study:flashcards <tema>` | Rondas rápidas para memorizar; repite las que fallás |
-| `/study:repaso` | Ataca tus temas flojos y te muestra cómo venís y cuántos días faltan |
+| `/study:init` | Revisa el material, pregunta fecha y formato del examen, y divide todo en temas y subtemas |
+| `/study:next` | Ciclo principal: repasos del día y después el siguiente paso del plan |
+| `/study:tutor <duda>` | Explica teoría con tu material |
+| `/study:quiz <tema> [n]` | Quiz suelto de un tema o subtema, fuera del orden del plan |
+| `/study:exam` | Examen final en formato real, sin feedback hasta el final. También sirve como diagnóstico |
+| `/study:review [tema]` | Repaso dirigido de los conceptos fallados |
+| `/study:status` | Avance, ritmo hasta el examen, repasos pendientes y calibración |
 
-### Flujo recomendado
+## Las técnicas detrás
+
+| Técnica | Cómo se aplica | Evidencia |
+|---|---|---|
+| **Práctica de evocación** (*testing effect*) | Cuestionario al final de cada subtema, cada tema y todo el material | Roediger & Karpicke (2006); Dunlosky et al. (2013): utilidad alta |
+| **Pretesting** | 2 o 3 preguntas antes de leer cada subtema; fallarlas guía la atención | Richland, Kornell & Kao (2009) |
+| **Recuerdo libre** | "Escribí lo que recordás" antes del quiz | Karpicke & Blunt (2011) |
+| **Práctica espaciada y reaprendizaje sucesivo** | Cada concepto fallado se re-evalúa a 1 → 3 → 7 días, hasta acertarlo 3 veces seguidas | Cepeda et al. (2008); Rawson & Dunlosky (2011) |
+| **Intercalado** (*interleaving*) | Los quizzes repreguntan subtemas anteriores y mezclan temas | Rohrer & Taylor (2007) |
+| **Calibración de confianza** | 4 niveles de confianza en cada respuesta; los errores con seguridad alta tienen prioridad y los aciertos adivinados se repasan | Butterfield & Metcalfe (2001), *hypercorrection effect* |
+| **Aprendizaje para el dominio** (*mastery learning*) | Umbral del 80% para avanzar, con re-explicación y revancha | Bloom (1968) |
+| **Interrogación elaborativa y autoexplicación** | El tutor pregunta "¿por qué elegiste esa?" antes de explicar | Chi et al. (1994); Dunlosky et al. (2013) |
+| **Ejemplos resueltos que se van retirando** | En materias prácticas: ejemplo resuelto → con huecos → resolverlo solo | Renkl & Atkinson (2003) |
+
+## Archivos que genera
+
+Todo queda en `.study/`, dentro de la carpeta de la materia. Son archivos Markdown que podés leer y editar:
+
+| Archivo | Contenido |
+|---|---|
+| `config.md` | Examen (fecha, formato, escala, umbral), temas con su peso, fuentes, lo que no entra |
+| `plan.md` | Temas → subtemas con fuente exacta, tiempo estimado, puntos clave, estado y resultados |
+| `reviews.md` | Cola de repaso espaciado por concepto: prioridad, racha y próxima fecha |
+| `log.md` | Historial de sesiones con puntajes y calibración |
+
+Los formatos están en [`references/state-files.md`](references/state-files.md).
+
+## Estructura del repo
 
 ```
-/study:init  →  /study:simulacro (diagnóstico)  →  /study:repaso + /study:quiz de los temas flojos  →  /study:simulacro
+.claude-plugin/        plugin.json y marketplace.json
+skills/<comando>/      una skill por comando
+references/            protocolo compartido: cuestionarios, tutor, archivos de estado
 ```
-
-## Cómo funciona
-
-- **`study.md`** es la configuración de cada materia: temas con su peso, rutas al material, formato y fecha del examen, y lo que no entra. Lo genera `init`, pero podés editarlo a mano. Hay una plantilla en [`templates/study.md`](templates/study.md).
-- **`study-progress.md`** guarda lo que vas fallando. `quiz`, `simulacro`, `ejercicios` y `flashcards` escriben ahí, y `repaso` lo usa para insistir en lo que te cuesta hasta que lo superes.
-- Las preguntas se basan en **tu material**, no en conocimiento genérico. Si tenés exámenes anteriores, se usan para copiar el estilo y estimar el peso de los temas, nunca para copiar preguntas.
-
-Los dos archivos quedan en la carpeta de la materia, así que cada materia tiene su propio progreso.
 
 ## Contribuir
 
-Issues y PRs bienvenidos. Cada skill es un `SKILL.md` en `skills/<nombre>/`.
+Issues y PRs bienvenidos.
 
 ## Licencia
 

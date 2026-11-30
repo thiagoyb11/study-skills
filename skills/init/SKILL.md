@@ -1,57 +1,57 @@
 ---
 name: init
-description: Prepara una carpeta de estudio. Recorre el material (PDFs, apuntes, slides, exámenes viejos), detecta los temas y le pregunta al alumno el formato y la fecha del examen. Genera study.md, que usan las demás skills de estudio. Usar con /study:init al empezar a estudiar una materia o cuando cambia el material.
+description: Prepara una materia para estudiar. Recorre el material (PDFs, presentaciones, apuntes, exámenes viejos), pregunta la fecha y el formato del examen, y divide todo en temas y subtemas de 10 a 15 minutos de lectura. Genera la carpeta .study/ que usa el resto del plugin. Usar con /study:init al empezar una materia o cuando se agrega material.
 ---
 
-# Preparar la carpeta de estudio
+# Preparar la materia
 
-El objetivo es escribir `study.md` en la raíz de la carpeta actual siguiendo la plantilla `templates/study.md` de este plugin (la estructura está más abajo). Todas las demás skills dependen de ese archivo.
+Antes de empezar, leé `../../references/state-files.md` (relativo al directorio base de esta skill). Ahí están los formatos exactos de los archivos que vas a crear.
 
-Si `study.md` ya existe, leelo y actualizalo en vez de pisarlo: agregá el material nuevo y preguntá si cambió algo del examen.
+Si `.study/` ya existe, **no lo pises**. Detectá qué material es nuevo, agregá sus temas y subtemas al plan sin tocar los estados ni los resultados que ya hay, y preguntá si cambió algo del examen.
 
 ## 1. Relevar el material
-- Listá los archivos de estudio de forma recursiva: `.pdf`, `.md`, `.tex`, `.txt`, `.docx`, `.pptx`, `.ipynb` y código fuente. Ignorá `node_modules`, `.git` y los builds.
-- Para cada archivo relevante, leé lo suficiente para saber qué cubre: el índice, los títulos y las primeras páginas. Para PDFs usá la herramienta Read con `pages`, o `pdftotext -layout` si está instalado. No hace falta leer todo.
-- Clasificá cada archivo: resumen propio, teoría, práctica, examen anterior u otro.
-- **Exámenes anteriores:** fijate si muestran la nota o si las respuestas están marcadas. Un intento con nota baja tiene respuestas poco confiables, así que anotalo. Usalos para inferir el formato del examen y el peso de cada tema.
+- Listá los archivos de estudio de forma recursiva: `.pdf`, `.pptx`, `.key`, `.docx`, `.md`, `.tex`, `.txt`, `.ipynb` y código. Ignorá `.git`, `node_modules`, `.study` y los builds.
+- Clasificá cada archivo:
+  - **Resumen propio:** apunte del alumno.
+  - **Teoría:** apunte o slides de la cátedra.
+  - **Práctica:** guías de ejercicios.
+  - **Examen anterior.**
+  - **Otro.**
+- **Exámenes anteriores:** fijate si muestran la nota o las respuestas marcadas. Un intento con nota baja tiene respuestas poco confiables, así que anotalo en Fuentes. Usá los exámenes para inferir el formato y qué temas pesan más.
 
 ## 2. Preguntar lo que no se puede inferir
-Usá AskUserQuestion, en una sola tanda de hasta 4 preguntas. Saltá las que ya puedas responder con el material:
+Hacé una sola tanda de preguntas con AskUserQuestion, de hasta 4, y saltá las que ya puedas responder con el material:
 - Fecha del examen.
-- Formato: opción múltiple, desarrollo escrito, práctico en máquina, oral o mixto.
-- Temas que entran o no entran. Si hay material de años anteriores con temas que ya no se dan, preguntá cuáles.
-- Cuál es la fuente principal, si hay varias que compiten.
+- Formato: opción múltiple, desarrollo, práctico, oral o mixto.
+- Qué temas entran. Preguntalo si hay material que parece de otro año o de otro parcial.
+- Si hay varias fuentes que cubren lo mismo (resumen propio y slides, por ejemplo), cuál es la que va a leer.
 
-## 3. Escribir `study.md`
-Usá esta estructura:
+## 3. Dividir en temas y subtemas
+- **Tema:** una unidad grande, como un capítulo, un archivo de teoría o una unidad del programa. Conviene que tenga de 2 a 6 subtemas.
+- **Subtema:** un bloque coherente de **10 a 15 minutos de lectura**, que es solo una estimación. Cortá en títulos o secciones del material, nunca a la mitad de una idea.
 
-```markdown
-# <Materia> — <Examen>
+### Estimar el tiempo de lectura
+- **Texto técnico:** unas 150 palabras por minuto, así que un subtema tiene entre 1500 y 2200 palabras. Para contar palabras por rango de páginas: `pdftotext -f <desde> -l <hasta> -layout <archivo> - | wc -w`. Si no está `pdftotext`, usá la herramienta Read con `pages` y estimá.
+- **Presentaciones:** entre 1 minuto (diapositiva liviana) y 2 minutos (densa o con código) por diapositiva, así que un subtema tiene de 8 a 15 diapositivas. En un `.pptx`, contá con `unzip -l <archivo> | grep -c 'ppt/slides/slide[0-9]*.xml'` y leé los títulos.
+- Si un tema tiene mucho código o fórmulas, achicá el bloque.
 
-## Examen
-- Fecha / Formato / Duración y cantidad de preguntas / Escala
+### Cada subtema lleva
+- La **fuente exacta**: archivo y rango de páginas o diapositivas.
+- **3 a 5 puntos clave**: afirmaciones concretas que el alumno tiene que poder explicar después de leer. Para escribirlos, leé el contenido real del bloque, no solo el título.
 
-## Temas
-1. <Tema> — <peso: alto/medio/bajo> — <subtemas clave>
+### Orden y alcance
+- Ordená los temas y subtemas según el orden del material, respetando las dependencias (lo básico primero).
+- Excluí lo que esté fuera de alcance.
 
-## Fuera de alcance
-## Material
-- Fuente principal / Teoría / Práctica / Exámenes anteriores (con nota de confiabilidad)
-## Notas
-```
+Si el material es muy grande (más de unas 150 páginas), podés leer cada archivo por partes. No hace falta leer todo palabra por palabra, pero sí lo suficiente para que los puntos clave sean fieles.
 
-- Los temas tienen que ser concretos y salir del material, no genéricos. El peso se estima según cuánto aparecen en los exámenes anteriores y en el material.
-- Creá también `study-progress.md` si no existe:
+## 4. Escribir los archivos
+- `.study/config.md`
+- `.study/plan.md`, con todos los subtemas en `[ ]`.
+- `.study/reviews.md` y `.study/log.md`, vacíos y con sus encabezados.
 
-```markdown
-# Progreso
-
-## Temas flojos
-<!-- tema — qué confunde — fallos — última vez -->
-
-## Historial
-<!-- fecha — skill — tema — resultado -->
-```
-
-## 4. Cerrar
-Mostrá un resumen de los temas detectados, cuántos días faltan para el examen y un plan sugerido. Por ejemplo: arrancar con `/study:simulacro` como diagnóstico y después `/study:repaso`.
+## 5. Mostrar el plan
+- El árbol de temas y subtemas con los minutos estimados, y el total de horas.
+- **Días hasta el examen** y un ritmo sugerido: subtemas por día, dejando los últimos 1 o 2 días para el examen final y los repasos. Si no alcanza el tiempo, decilo y sugerí qué priorizar según el peso de cada tema.
+- Explicale el ciclo en 3 líneas: cada `/study:next` hace primero los repasos del día y después el siguiente paso (subtema → quiz; tema completo → quiz intermedio; todo completo → examen final).
+- Invitalo a arrancar con `/study:next`.
