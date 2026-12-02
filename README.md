@@ -116,6 +116,8 @@ Los formatos están en [`references/state-files.md`](references/state-files.md).
 .claude-plugin/        plugin.json y marketplace.json
 skills/<comando>/      una skill por comando
 references/            protocolo compartido: lecturas, cuestionarios, tutor, archivos de estado, Obsidian
+scripts/pace.py        factor de ritmo y progreso: las cuentas las hace código, no el agente (requiere python3)
+tests/                 tests del script: python3 -m unittest discover -s tests
 ```
 
 ## Roadmap

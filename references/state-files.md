@@ -82,6 +82,18 @@ Estados de un subtema:
 ### Tiempo, factor de ritmo y progreso
 El plan se mide en **tiempo de estudio**, no en días. El alumno decide cuándo y cuánto estudia, así que nunca propongas un reparto por días ni un ritmo diario.
 
+**Las cuentas no se hacen a mano.** Las hace `scripts/pace.py`, que lee y escribe `plan.md`, `log.md` e `Inicio.md` siguiendo estas reglas y devuelve un resumen en JSON. Se corre desde la carpeta de la materia (la que contiene `study/`):
+
+| Comando | Cuándo | Qué hace |
+|---|---|---|
+| `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/pace.py" start <subtema>` | Al empezar el pretest | Marca el subtema `[~]` y guarda `Inicio:`. Si ya estaba `[~]` con inicio, no lo toca y devuelve `"retomado": true`. |
+| `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/pace.py" close <subtema> --estado x\|! --pretest 1/3 --quiz "4/5 (80%)" --calibracion "conf 4: 2/2 ✅ · conf 3: 1/2" [--descartar "motivo"]` | Al cerrar el subtema | Toma la hora de fin, mide el tiempo y `r`, aplica el descarte y la actualización de `f`, marca el estado, escribe `Resultado:` y la fila de `log.md`, y recalcula el progreso. |
+| `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/pace.py" progress` | Después de cualquier otro paso del plan (quiz intermedio, examen) o para mostrar el estado | Recalcula hecho, restante y total, y reescribe las tres líneas del encabezado de `plan.md` y el bloque "Avance" de `Inicio.md`. Con `--sin-escribir` solo calcula. |
+
+Si `${CLAUDE_PLUGIN_ROOT}` no está definida, el script está en `../../scripts/pace.py` relativo al directorio base de la skill. La salida trae `pct`, `delta` (cuánto avanzó), `barra`, `f_antes`/`f_despues`, `tiempo_min`, `estimado_min`, `medido`, `motivo_descarte`, `temas`, `historial_f`, `repasos_vencidos` y `siguiente`: usala para el resumen en vez de recalcular. Si devuelve `{"error": …}`, mostralo y corregí el archivo antes de seguir.
+
+Las reglas de abajo son la especificación del script. Sirven para entender y explicar los números, no para calcularlos.
+
 #### Estimación por paso
 | Paso | Tiempo estimado |
 |---|---|
@@ -94,11 +106,11 @@ El plan se mide en **tiempo de estudio**, no en días. El alumno decide cuándo 
 
 - **Valor inicial**, calculado en `init`: `f₀ = Σ(lectura + 8) / Σ lectura` sobre todos los subtemas. Son 8 min de actividades por subtema, así que con subtemas de 12 min da aproximadamente 1,67. Se redondea a 2 decimales.
 - **Medición** (solo en subtemas):
-  - Al empezar el pretest, guardá la hora de inicio con `date '+%Y-%m-%d %H:%M'` en la línea del subtema: `Inicio: 2026-11-30 18:42`.
-  - Al cerrar el subtema, tomá la hora de fin. El tiempo real es la diferencia en minutos.
+  - Al empezar el pretest se guarda la hora de inicio en la línea del subtema (`pace.py start`): `Inicio: 2026-11-30 18:42`.
+  - Al cerrar el subtema se toma la hora de fin (`pace.py close`). El tiempo real es la diferencia en minutos.
   - La medición observada es `r = tiempo real / minutos de lectura del subtema`.
 - **Descartar la medición** (el factor no cambia y se anota "no medido") cuando:
-  - el subtema se retomó en otra sesión (estaba `[~]` al empezar el `/study:next`), o pasaron más de 3 horas entre el inicio y el fin;
+  - el subtema se retomó en otra sesión (estaba `[~]` al empezar el `/study:next`; el script no lo puede saber, así que se pasa `--descartar "retomado de otra sesión"`), o pasaron más de 3 horas entre el inicio y el fin;
   - `r < 0,25·f` o `r > 4·f`: casi seguro quedó la sesión abierta o se salteó parte del subtema.
 - **Actualización**, un paso pequeño hacia la observación:
   - `f ← f + α · (r − f)`
@@ -108,7 +120,7 @@ El plan se mide en **tiempo de estudio**, no en días. El alumno decide cuándo 
 - Los quizzes intermedios y el examen final **no** actualizan `f`: miden otra cosa y tienen estimación fija.
 
 #### Registro
-- En el encabezado de `plan.md`: `Factor de ritmo: 1,82 (inicial 1,67 · 4 mediciones)`.
+- En el encabezado de `plan.md`: `Factor de ritmo: 1,82 (inicial 1,67 · 4 mediciones)`. Si la línea no existe, el script calcula `f₀` y la agrega.
 - En el resultado del subtema: `· tiempo 26 min (est. 22) · r = 2,17`, o `· tiempo no medido`.
 - En `log.md`: la medición (`r`) y el factor antes y después, en la columna "tiempo".
 
@@ -116,7 +128,8 @@ El plan se mide en **tiempo de estudio**, no en días. El alumno decide cuándo 
 - **Hecho:** suma del tiempo real de los pasos terminados. Si un paso no tiene medición, se usa su estimación.
 - **Restante:** suma de las estimaciones de los pasos que faltan, con el `f` **actual**.
 - **Total:** hecho + restante. **Progreso** = hecho / total.
-- Los subtemas `[x]` y `[!]` cuentan como terminados; `[~]` y `[ ]` como restantes. El quiz intermedio y el examen final cuentan cuando están hechos. Los repasos espaciados **no** entran: son aparte y no mueven la barra.
+- Los subtemas `[x]` y `[!]` cuentan como terminados; `[~]` y `[ ]` como restantes. El quiz intermedio y el examen final cuentan cuando están hechos.
+- **Por tema:** el tiempo de un tema incluye sus subtemas **y su quiz intermedio** (10 min). Así, la suma de los temas más el examen final da el total. Un tema está completo en la barra cuando también tiene hecho el quiz intermedio. Los repasos espaciados **no** entran: son aparte y no mueven la barra.
 - **Barra:** 20 caracteres, `█` para lo hecho y `░` para lo que falta, más el porcentaje y los tiempos. Por ejemplo: `██████░░░░░░░░░░░░░░ 32% · 2 h 05 min de 6 h 30 min · quedan ~4 h 25 min`.
 - Las líneas "Tiempo total estimado", "Progreso" y "Factor de ritmo" de `plan.md` se actualizan **cada vez que se termina un paso del plan**. Cuando cambia `f`, cambia el restante: el total se va corrigiendo solo.
 

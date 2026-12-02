@@ -102,7 +102,9 @@ SORT subtema ASC
 ```
 ~~~
 
-La parte de arriba es texto fijo que escribe el agente, así que se ve bien sin plugins. El bloque de Dataview es un extra.
+La parte de arriba es texto fijo, así que se ve bien sin plugins. El bloque de Dataview es un extra.
+
+Todo lo que está entre `## Avance` y el siguiente título `##` lo reescribe `scripts/pace.py` (barra, factor, avance por tema, repasos vencidos y siguiente paso) cada vez que corre `close` o `progress`. No cambies ese título; el agente escribe el resto de la nota.
 
 ## Abrir en Obsidian desde la terminal
 Codificá la ruta absoluta del archivo para URL y abrí el link `obsidian://open?path=<ruta-codificada>`:
