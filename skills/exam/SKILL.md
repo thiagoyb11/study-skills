@@ -34,8 +34,8 @@ Si quedan subtemas sin estudiar, avisalo y preguntá si quiere hacerlo igual **c
 ## Registro
 - Cargá cada error y cada acierto frágil en `study/reviews.md`, con su concepto y subtema, según `state-files.md`.
 - Agregá una fila en `study/log.md`.
-- Si `config.md` dice `obsidian: sí`, reescribí `study/Inicio.md` y usá links a las secciones de las lecturas (ver `../../references/obsidian.md`).
-- Si no fue diagnóstico, completá la sección "Examen final" de `plan.md` y actualizá el progreso (debería llegar al 100%).
+- Si `config.md` dice `obsidian: sí`, actualizá `study/Inicio.md` (el bloque "Avance" lo reescribe `pace.py progress`) y usá links a las secciones de las lecturas (ver `../../references/obsidian.md`).
+- Si no fue diagnóstico, completá la sección "Examen final" de `plan.md` (`Estado: 2026-12-10 · 16/20 · 8,0`) y corré `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/pace.py" progress` para actualizar el progreso (debería llegar al 100%). No hagas la cuenta a mano.
 
 ## Ofrecer el repaso
 Con AskUserQuestion, ofrecé:

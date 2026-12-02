@@ -15,9 +15,9 @@ Después leé `study/config.md`, `study/plan.md` y `study/reviews.md`. Si `confi
 Durante **todo** el ciclo valen las reglas de `tutor.md`: el alumno puede preguntar teoría en cualquier momento.
 
 ## 0. Encabezado
-Si `plan.md` no tiene las líneas "Tiempo total estimado", "Factor de ritmo" y "Progreso" (planes creados con una versión anterior del plugin), calculalas como indica "Tiempo, factor de ritmo y progreso" en `state-files.md` y agregalas antes de seguir. Los subtemas ya terminados quedan como "no medido".
+Corré `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/pace.py" progress` (ver "Tiempo, factor de ritmo y progreso" en `state-files.md`). Si `plan.md` no tenía las líneas "Tiempo total estimado", "Factor de ritmo" y "Progreso" (planes de una versión anterior del plugin), el script las agrega; los subtemas ya terminados quedan como "no medido".
 
-Mostrá dos líneas de estado, por ejemplo:
+Con su salida (`barra`, `repasos_vencidos`, `siguiente`), mostrá dos líneas de estado, por ejemplo:
 > **Tema 2/5 · Subtema 2.3 · 6 repasos vencidos**
 > `██████░░░░░░░░░░░░░░ 32%` · quedan ~4 h 25 min
 
@@ -37,7 +37,7 @@ Recorré `plan.md` en orden y quedate con el **primero** que aplique:
 ---
 
 ## Ciclo de subtema
-Marcá el subtema como `[~]` en `plan.md`, guardá la hora de inicio (`Inicio:` con `date '+%Y-%m-%d %H:%M'`) y avanzá por estos pasos. Si el subtema ya estaba `[~]` de una sesión anterior, no cambies el inicio: esa medición se va a descartar.
+Corré `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/pace.py" start <subtema>`: marca el subtema `[~]` y guarda la hora de inicio. Si devuelve `"retomado": true` (ya estaba `[~]` de una sesión anterior), el inicio no cambia y al cerrar hay que pasar `--descartar "retomado de otra sesión"`. Después avanzá por estos pasos.
 
 ### A. Pretest (2 o 3 preguntas, ~1 min)
 - Explicale el motivo en una línea: "Antes de leer, 3 preguntas sobre lo que viene. Fallarlas es normal y ayuda a fijar lo que leas después."
@@ -74,23 +74,28 @@ Marcá el subtema como `[~]` en `plan.md`, guardá la hora de inicio (`Inicio:` 
 
 ### E. Umbral para avanzar
 El puntaje se calcula **solo con las preguntas del subtema actual**, contando los aciertos según `quiz-protocol.md`. El umbral está en `config.md` (80% por defecto).
-- **Llega al umbral:** marcá el subtema `[x]` con el resultado y felicitalo brevemente.
+- **Llega al umbral:** el subtema queda `[x]` (lo marca el script en el cierre). Felicitalo brevemente.
 - **No llega:**
   1. Re-explicá **solo los conceptos fallados**, con la interrogación elaborativa de `tutor.md`.
   2. Hacé una **revancha** de 3 preguntas nuevas sobre esos conceptos, desde ángulos distintos a los de antes. Para pasar, tiene que acertar al menos 2.
-  3. Si pasa, marcá `[x]`. Si no pasa, preguntale con AskUserQuestion si prefiere releer el subtema ahora o seguir. Si sigue, marcá `[!]` (aprobado con deuda); sus conceptos ya están en la cola de repaso.
+  3. Si pasa, queda `[x]`. Si no pasa, preguntale con AskUserQuestion si prefiere releer el subtema ahora o seguir. Si sigue, queda `[!]` (aprobado con deuda); sus conceptos ya están en la cola de repaso.
 
 ### F. Cierre
-- Hacé el registro que pide `quiz-protocol.md`.
-- Con Obsidian, actualizá el frontmatter de la lectura (estado, puntaje, fecha) y reescribí `study/Inicio.md`.
-- **Medí el tiempo y ajustá el factor:** tomá la hora de fin con `date`, calculá el tiempo real y `r`, y aplicá la regla de descarte y la actualización de `f`, según "Tiempo, factor de ritmo y progreso" en `state-files.md`. Registralo en el subtema, en `log.md` y en la línea "Factor de ritmo".
-- Recalculá el progreso con el `f` nuevo y actualizá las líneas "Progreso" y "Tiempo total estimado" de `plan.md`.
-- Mostrá el resumen y la **barra de progreso actualizada**, señalando cuánto avanzó en este paso. Por ejemplo:
+- Actualizá `reviews.md` según `quiz-protocol.md`. La fila de `log.md` y el resultado en `plan.md` los escribe el script en el paso siguiente.
+- **Cerrá con el script**, que mide el tiempo, ajusta el factor, marca el estado, escribe `Resultado:` y la fila de `log.md`, y recalcula el progreso:
+  ```
+  python3 "${CLAUDE_PLUGIN_ROOT}/scripts/pace.py" close <subtema> --estado x|! --pretest 1/3 --quiz "4/5 (80%)" --calibracion "conf 4: 2/2 ✅ · conf 3: 1/2"
+  ```
+  - `--estado x` si llegó al umbral o pasó la revancha; `--estado !` si quedó con deuda.
+  - En `--quiz` va el puntaje del subtema actual; si hubo revancha, agregala: `"3/5 (60%) · revancha 2/3"`.
+  - Agregá `--descartar "retomado de otra sesión"` si `start` devolvió `"retomado": true`. Los demás descartes los aplica solo.
+- Con Obsidian, actualizá el frontmatter de la lectura (estado, puntaje, fecha). El bloque "Avance" de `Inicio.md` ya lo reescribió el script.
+- Con la salida JSON, mostrá el resumen y la **barra de progreso actualizada**, señalando cuánto avanzó en este paso (`delta`). Por ejemplo:
   > `██████░░░░░░░░░░░░░░ 32%` (+4%) · 2 h 05 min de 6 h 30 min · quedan ~4 h 25 min
   > ⏱ Este subtema: 26 min (estimado 22) · factor de ritmo 1,67 → 1,92
 
-  Si la medición se descartó, decilo en una línea ("no lo medí porque retomaste de otra sesión").
-- Mostrá el próximo paso con su duración estimada ("Siguiente: 2.4 Ciclo de vida, ~20 min") y preguntá si sigue con `/study:next` o si corta acá.
+  Si `medido` es `false`, decí en una línea por qué (`motivo_descarte`), por ejemplo "no lo medí porque retomaste de otra sesión".
+- Mostrá el próximo paso (`siguiente`) con su duración estimada ("Siguiente: 2.4 Ciclo de vida, ~20 min") y preguntá si sigue con `/study:next` o si corta acá.
 
 ---
 
@@ -99,7 +104,8 @@ El puntaje se calcula **solo con las preguntas del subtema actual**, contando lo
 - **Intercaladas:** subtemas del tema mezclados en orden aleatorio, nunca agrupados por subtema. Le das más peso a los subtemas `[!]` y a los conceptos de la cola.
 - Sumá 2 preguntas de **temas anteriores**, si hay.
 - Guardá el resultado en el encabezado del tema en `plan.md`, por ejemplo "Quiz intermedio: 2026-12-01 · 10/12 · 83%", y marcá el tema como `[completo]`.
-- Actualizá el progreso y mostrá la barra, igual que en el cierre del subtema.
+- Hacé el registro de `quiz-protocol.md` (`reviews.md` y la fila de `log.md`).
+- Corré `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/pace.py" progress` y mostrá la barra con su `delta`, igual que en el cierre del subtema.
 - Si un subtema sale por debajo del umbral, no hay bloqueo: sus conceptos entran a la cola de repaso. Avisá cuáles conviene releer.
 
 ---

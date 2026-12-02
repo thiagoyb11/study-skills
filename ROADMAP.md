@@ -26,14 +26,18 @@ Hoy el agente hace las cuentas a partir de instrucciones en texto. Funciona, per
 ## Etapas
 
 ### 1. Motor determinístico dentro del plugin
-- [ ] Crear `scripts/study.py`, sin dependencias externas, con subcomandos que llamen las skills:
-  - `study.py progress`: recalcula el tiempo total, el progreso y la barra, y actualiza `plan.md`.
-  - `study.py pace <subtema> <inicio> <fin>`: mide `r`, aplica el descarte de atípicos y actualiza `f`.
+- [x] `scripts/pace.py`, sin dependencias externas: factor de ritmo y progreso.
+  - `pace.py start <subtema>`: marca el subtema en curso y guarda la hora de inicio.
+  - `pace.py close <subtema>`: mide `r`, aplica el descarte de atípicos, actualiza `f`, escribe el resultado y el log, y recalcula el progreso.
+  - `pace.py progress`: recalcula el tiempo total, el progreso y la barra, y actualiza `plan.md` e `Inicio.md`.
+- [ ] Sumar al motor (en `pace.py` o en un `study.py` que lo absorba) los repasos y la calibración:
   - `study.py review-update <concepto> <correcta> <confianza>`: actualiza la racha, la prioridad y la próxima fecha.
   - `study.py due`: lista los repasos vencidos en orden de prioridad.
   - `study.py calibration`: aciertos por nivel de confianza.
-- [ ] Tests de las reglas: intervalos 1 → 3 → 7 con ajuste por la fecha del examen, `α = max(0,15; 1/(n+1))`, descarte de atípicos y progreso ponderado por tiempo.
-- [ ] Las skills dejan de hacer cuentas y llaman al script.
+- [x] Tests de `α = max(0,15; 1/(n+1))`, descarte de atípicos y progreso ponderado por tiempo (`tests/test_pace.py`).
+- [ ] Tests de los intervalos 1 → 3 → 7 con ajuste por la fecha del examen.
+- [x] Las skills dejan de hacer las cuentas de tiempo y progreso y llaman al script.
+- [ ] Lo mismo para los repasos y la calibración.
 - [ ] Comando de pausa y reanudación para el reloj del factor de ritmo.
 
 Mejora la confiabilidad del plugin actual, y este motor es el núcleo de la futura app.
