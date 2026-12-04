@@ -32,10 +32,11 @@ Si quedan subtemas sin estudiar, avisalo y preguntá si quiere hacerlo igual **c
 5. **Calibración:** de las respuestas con confianza 4, qué porcentaje acertó, y lo mismo con la 3. Si la confianza 4 está por debajo del 90%, decile que está sobreestimando lo que sabe.
 
 ## Registro
-- Cargá cada error y cada acierto frágil en `study/reviews.md`, con su concepto y subtema, según `state-files.md`.
-- Agregá una fila en `study/log.md`.
-- Si `config.md` dice `obsidian: sí`, actualizá `study/Inicio.md` (el bloque "Avance" lo reescribe `pace.py progress`) y usá links a las secciones de las lecturas (ver `../../references/obsidian.md`).
-- Si no fue diagnóstico, completá la sección "Examen final" de `plan.md` (`Estado: 2026-12-10 · 16/20 · 8,0`) y corré `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/pace.py" progress` para actualizar el progreso (debería llegar al 100%). No hagas la cuenta a mano.
+Las cuentas las hace `study.py` (ver "El motor" en `state-files.md`).
+- Registrá cada respuesta con `study.py review-update "<concepto>" --correcta si|no --confianza N --subtema <id>`: carga los errores y aciertos frágiles en la cola. Con Obsidian, el concepto nuevo va como link a la sección de la lectura (ver `../../references/obsidian.md`).
+- La calibración del punto 5 sale de `study.py score` con todas las respuestas (para las de desarrollo, `c` si sacó al menos la mitad del puntaje).
+- **Examen final:** `study.py examen --resultado "16/20 · 8,0" --calibracion "<calibracion>"`. Completa la sección "Examen final" de `plan.md`, agrega la fila de `log.md` y recalcula el progreso (debería llegar al 100%) y el bloque "Avance" de `Inicio.md`.
+- **Diagnóstico:** `study.py log "examen diagnóstico" todo --resultado "…" --calibracion "…"` y después `study.py progress`, para que los repasos nuevos aparezcan en el panel.
 
 ## Ofrecer el repaso
 Con AskUserQuestion, ofrecé:

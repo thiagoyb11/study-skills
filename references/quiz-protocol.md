@@ -45,7 +45,7 @@ AskUserQuestion siempre agrega la opción "Other" con texto libre. Si el alumno 
 | Incorrecta | 1–2 | **Error** | Sí, prioridad `normal` |
 | Incorrecta | 3–4 | **Error con falsa seguridad** | Sí, prioridad `⚠ falsa seguridad` |
 
-**Puntaje para el umbral:** cuentan como acierto las correctas con confianza 2, 3 o 4. Una correcta con confianza 1 (adivinada) **no cuenta** para el umbral, aunque sí se le muestra al alumno que acertó.
+**Puntaje para el umbral:** cuentan como acierto las correctas con confianza 2, 3 o 4. Una correcta con confianza 1 (adivinada) **no cuenta** para el umbral, aunque sí se le muestra al alumno que acertó. `study.py score` aplica esta regla.
 
 ## Feedback
 
@@ -58,11 +58,22 @@ AskUserQuestion siempre agrega la opción "Other" con texto libre. Si el alumno 
 
 **Diferido** (examen final): no se da ningún feedback hasta terminar. Al final va todo junto.
 
-## Registro al terminar cualquier cuestionario
-1. Actualizá `study/reviews.md` según la clasificación y las reglas de `state-files.md`.
-2. Agregá una fila en `study/log.md` con el resultado y la calibración por nivel de confianza.
-3. Si corresponde, actualizá el resultado del subtema, tema o examen en `study/plan.md`.
-4. Mostrale al alumno un resumen de 3 a 5 líneas:
+## Registro
+
+Los números los lleva `study.py` (ver "El motor" en `state-files.md`). No cuentes ni calcules fechas a mano.
+
+**Después de cada respuesta** (salvo en el pretest), registrala en la cola de repaso:
+```
+study.py review-update "<concepto>" --correcta si|no --confianza <1-4> --subtema <id> [--modo repaso]
+```
+- `--modo repaso` solo en los repasos espaciados (`/study:next` paso 1 y `/study:review`). En los demás cuestionarios va el modo por defecto (`quiz`), que carga errores y aciertos frágiles pero no suma racha.
+- En el examen final, como no hay feedback, registrá todas las respuestas al corregir.
+- Si la salida dice `"accion": "agregado"` o `"vuelve a la cola"`, mencionalo en el resumen.
+
+**Al terminar el cuestionario:**
+1. Calculá el puntaje con `study.py score` y una respuesta por token, en orden: `c` o `i` y la confianza (`c4 i3 c1 …`). Las de respuesta corta van igual, según cómo las corregiste. Usá `texto`, `aprobado` y `calibracion` de la salida.
+2. Registrá el resultado con el comando que corresponda: `close` (subtema), `quiz-tema` (quiz intermedio), `examen` (examen final) o `log` (repaso, quiz suelto, diagnóstico), pasando `--calibracion` tal como la devolvió `score`.
+3. Mostrale al alumno un resumen de 3 a 5 líneas:
    - Puntaje.
    - Errores con falsa seguridad, si hubo.
    - Conceptos que entraron a la cola de repaso.

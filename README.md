@@ -41,7 +41,7 @@ cada /study:next:
   └─ al terminar cada paso: barra de progreso actualizada (tiempo hecho / total)
 ```
 
-El plan se mide en **horas totales**. La estimación de cada subtema es `minutos de lectura × factor de ritmo`, y el factor **se aprende de tu ritmo real**. Con cada `/study:next` se compara el tiempo estimado con el que tardaste y el factor se corrige un paso chico hacia lo observado, como el peso de un modelo: `f ← f + α·(r − f)`, con una tasa de aprendizaje que decae y descarte de valores atípicos (por ejemplo, si dejaste la sesión abierta). Así el "quedan ~X h" se va volviendo más preciso. No hay cronograma por días: vos decidís cuándo y cuánto estudiar, y cada `/study:next` es un paso de 15 a 25 minutos.
+El plan se mide en **horas totales**. La estimación de cada subtema es `minutos de lectura × factor de ritmo`, y el factor **se aprende de tu ritmo real**. Con cada `/study:next` se compara el tiempo estimado con el que tardaste y el factor se corrige un paso chico hacia lo observado, como el peso de un modelo: `f ← f + α·(r − f)`, con una tasa de aprendizaje que decae y descarte de valores atípicos (por ejemplo, si dejaste la sesión abierta). Así el "quedan ~X h" se va volviendo más preciso. Si tenés que cortar en el medio de un subtema, avisale ("sigo después"): el reloj se pausa y el próximo `/study:next` retoma sin contar la pausa. No hay cronograma por días: vos decidís cuándo y cuánto estudiar, y cada `/study:next` es un paso de 15 a 25 minutos.
 
 ### Comandos
 
@@ -95,6 +95,8 @@ Si no usás Obsidian, todo funciona igual con Markdown común.
 | **Interrogación elaborativa y autoexplicación** | El tutor pregunta "¿por qué elegiste esa?" antes de explicar | Chi et al. (1994); Dunlosky et al. (2013) |
 | **Ejemplos resueltos que se van retirando** | En materias prácticas: ejemplo resuelto → con huecos → resolverlo solo | Renkl & Atkinson (2003) |
 
+Todas las cuentas (tiempos, factor de ritmo, progreso, puntajes, calibración y fechas de repaso) las hace `scripts/study.py`, con tests, no el agente. El agente escribe las lecturas, genera y corrige las preguntas y hace de tutor.
+
 ## Archivos que genera
 
 Todo queda en `study/`, dentro de la carpeta de la materia. Son archivos Markdown que podés leer y editar con cualquier editor o con Obsidian:
@@ -116,13 +118,13 @@ Los formatos están en [`references/state-files.md`](references/state-files.md).
 .claude-plugin/        plugin.json y marketplace.json
 skills/<comando>/      una skill por comando
 references/            protocolo compartido: lecturas, cuestionarios, tutor, archivos de estado, Obsidian
-scripts/pace.py        factor de ritmo y progreso: las cuentas las hace código, no el agente (requiere python3)
-tests/                 tests del script: python3 -m unittest discover -s tests
+scripts/study.py       motor determinístico: factor de ritmo, progreso, puntajes, calibración y repaso espaciado (requiere python3)
+tests/                 tests del motor: python3 -m unittest discover -s tests
 ```
 
 ## Roadmap
 
-El plan a futuro (motor determinístico, formato de datos estable y una app con interfaz propia) está en [`ROADMAP.md`](ROADMAP.md).
+El plan a futuro (formato de datos para la app y una app de escritorio que corre Claude Code de fondo) está en [`ROADMAP.md`](ROADMAP.md).
 
 ## Contribuir
 

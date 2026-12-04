@@ -11,5 +11,5 @@ Argumentos: $ARGUMENTS. Primero el tema o subtema (puede ser por id, como `2.3`,
 
 - Si existe `study/`, usá los puntos clave del plan y dale más peso a los conceptos de la cola de repaso de ese alcance.
 - Si no existe `study/`, funciona igual con el material de la carpeta. Al final sugerí `/study:init` para tener plan y seguimiento, y no registres nada.
-- Seguí el protocolo completo: feedback inmediato, confianza y registro en `reviews.md` y `log.md`.
+- Seguí el protocolo completo: feedback inmediato, confianza y registro con `study.py` (`review-update` después de cada respuesta; al final, `score` y `log quiz "<alcance>"`). Para elegir los conceptos de la cola de ese alcance, usá `study.py due --todos --alcance <id>`.
 - Al final no hay umbral ni cambio de estado de los subtemas. Mostrá el resumen y sugerí el próximo paso.
